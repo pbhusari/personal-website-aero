@@ -1,0 +1,2303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Pranav Bhusari — AI/ML Security Researcher</title>
+    <meta
+      name="description"
+      content="Pranav Bhusari — AI/ML Security Researcher at Metano AI. Building agentic security control planes, evolutionary duel AI (Impulse), air-gapped LLMs, and city-scale IoT networks (STEM Net)."
+    />
+    <meta name="theme-color" content="#000000" />
+    <link rel="canonical" href="https://pranavbhusari.com/" />
+    <meta property="og:title" content="Pranav Bhusari — AI/ML Security Researcher" />
+    <meta
+      property="og:description"
+      content="AI/ML Security Researcher at Metano AI. Building agentic security control planes, evolutionary duel AI (Impulse), air-gapped LLMs, and city-scale IoT networks (STEM Net)."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://pranavbhusari.com/" />
+    <meta property="og:site_name" content="Pranav Bhusari" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Pranav Bhusari — AI/ML Security Researcher" />
+    <meta
+      name="twitter:description"
+      content="AI/ML Security Researcher at Metano AI. Building agentic security control planes, evolutionary duel AI (Impulse), air-gapped LLMs, and city-scale IoT networks (STEM Net)."
+    />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5J7SM3B7J1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-5J7SM3B7J1');
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Pranav Bhusari",
+        "url": "https://pranavbhusari.com/",
+        "jobTitle": "AI/ML Security Researcher",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Metano AI",
+          "url": "https://metano.ai"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Purdue University"
+        },
+        "sameAs": [
+          "https://github.com/pbhusari",
+          "https://www.linkedin.com/in/pranav-bhusari/"
+        ],
+        "knowsAbout": [
+          "AI/ML Security",
+          "Agentic Security",
+          "Large Language Models",
+          "LoRA Fine-Tuning",
+          "Cybersecurity",
+          "Embedded Systems",
+          "LoRaWAN IoT"
+        ]
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400&family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://esm.sh/three@0.170.0"
+        }
+      }
+    </script>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #000000;
+        color: #ffffff;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        user-select: none;
+        touch-action: manipulation;
+      }
+
+      #canvas-host {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background: #000000;
+      }
+
+      #canvas-host canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* Bare minimal HUD — zero cards, zero borders, zero boxes, zero glassmorphism */
+      .hud {
+        position: fixed;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+      }
+
+      .topbar {
+        position: absolute;
+        top: 34px;
+        left: 44px;
+        right: 44px;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+
+      .brand-wrap {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 10px;
+        pointer-events: auto;
+      }
+
+      .brand {
+        appearance: none;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 400;
+        letter-spacing: 0.14em;
+        text-transform: lowercase;
+        color: rgba(255, 255, 255, 0.86);
+        text-shadow: 0 1px 12px rgba(0, 0, 0, 0.95);
+        transition: color 0.16s ease;
+      }
+
+      .brand:hover {
+        color: #54bfff;
+      }
+
+      .crumb {
+        font-size: 12px;
+        font-weight: 300;
+        letter-spacing: 0.12em;
+        text-transform: lowercase;
+        color: rgba(255, 255, 255, 0.42);
+      }
+
+      .clock {
+        font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        font-weight: 300;
+        letter-spacing: 0.11em;
+        font-variant-numeric: tabular-nums;
+        color: rgba(255, 255, 255, 0.58);
+        text-shadow: 0 1px 12px rgba(0, 0, 0, 0.95);
+      }
+
+      button:active,
+      button:focus {
+        outline: none;
+        transform: none;
+      }
+
+      /* Right-half bare typography stage with generous breathing gap from the 3D city — ZERO vertical jump */
+      .right-stage {
+        position: absolute;
+        top: 40vh;
+        left: calc(50% + min(140px, 9vw));
+        width: min(460px, calc(50vw - min(140px, 9vw) - 44px));
+        pointer-events: auto;
+      }
+
+      /* Subtle 3-dot bare city legend — zero boxes, zero pills */
+      .city-key {
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 22px;
+        font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 10.5px;
+        font-weight: 300;
+        letter-spacing: 0.12em;
+        text-transform: lowercase;
+        color: rgba(255, 255, 255, 0.42);
+      }
+
+      .key-item {
+        appearance: none;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        padding: 2px 0;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: inherit;
+        font-weight: inherit;
+        letter-spacing: inherit;
+        text-transform: inherit;
+        color: rgba(255, 255, 255, 0.5);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: opacity 0.35s ease, color 0.35s ease, text-shadow 0.4s ease;
+      }
+
+      @media (hover: hover) {
+        .key-item:hover {
+          opacity: 1;
+          color: #ffffff;
+        }
+
+        .key-item.dim:hover {
+          opacity: 0.92;
+        }
+      }
+
+      .key-item.active {
+        opacity: 1;
+        color: rgba(255, 255, 255, 0.94);
+      }
+
+      .key-item.dim {
+        opacity: 0.34;
+      }
+
+      .key-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      .key-dot.exp {
+        background: #70c6ff;
+        box-shadow: 0 0 8px rgba(84, 191, 255, 0.8);
+      }
+
+      .key-dot.edu {
+        background: #e2dcff;
+        box-shadow: 0 0 8px rgba(214, 204, 255, 0.8);
+      }
+
+      .key-dot.proj {
+        background: #6bf2cb;
+        box-shadow: 0 0 8px rgba(94, 242, 200, 0.8);
+      }
+
+      .view {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .view.active {
+        display: flex;
+      }
+
+      /* Root 3-item PS2 menu */
+      .root-list {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      .menu-entry {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .menu-item {
+        appearance: none;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        padding: 2px 0;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: clamp(24px, 2.5vw, 33px);
+        font-weight: 300;
+        line-height: 1.2;
+        letter-spacing: 0.035em;
+        color: rgba(255, 255, 255, 0.78);
+        text-align: left;
+        transition:
+          color 0.35s ease,
+          text-shadow 0.42s ease,
+          opacity 0.35s ease;
+      }
+
+      .menu-entry:not(.selected) .menu-item {
+        opacity: 0.68;
+      }
+
+      @media (hover: hover) {
+        .menu-entry:not(.selected) .menu-item:hover {
+          opacity: 1;
+          color: #ffffff;
+        }
+      }
+
+      .menu-entry.selected .menu-item {
+        color: #54bfff;
+        opacity: 1;
+        text-shadow:
+          0 0 24px rgba(84, 191, 255, 0.65),
+          0 0 8px rgba(140, 220, 255, 0.48);
+      }
+
+      /* Fixed-height root descriptor slot underneath About — ZERO layout shift on traversal */
+      .root-desc {
+        margin-top: 18px;
+        min-height: 20px;
+        font-size: 12.5px;
+        font-weight: 300;
+        line-height: 1.48;
+        letter-spacing: 0.04em;
+        color: rgba(255, 255, 255, 0.44);
+        transition: opacity 0.25s ease;
+        pointer-events: none;
+      }
+
+      /* Bare subview lists (Projects & Experience/Education) — razor-minimal titles only, zero inline bloat */
+      .sub-list {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 13px;
+        width: 100%;
+      }
+
+      .sub-entry {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+      }
+
+      .sub-btn {
+        appearance: none;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        padding: 2px 0;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: clamp(17.5px, 1.65vw, 22px);
+        font-weight: 300;
+        line-height: 1.25;
+        letter-spacing: 0.03em;
+        color: rgba(255, 255, 255, 0.64);
+        text-align: left;
+        transition:
+          color 0.35s ease,
+          text-shadow 0.42s ease,
+          opacity 0.35s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .star-icon {
+        width: 13px;
+        height: 13px;
+        flex-shrink: 0;
+        display: inline-block;
+        color: currentColor;
+        filter: drop-shadow(0 0 6px currentColor);
+      }
+
+      .sub-entry.exp .star-icon {
+        color: #54bfff;
+      }
+
+      .sub-entry.proj .star-icon {
+        color: #6bf2cb;
+      }
+
+      .detail-header-link {
+        color: inherit;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        transition: opacity 0.2s ease, text-shadow 0.25s ease;
+      }
+
+      .detail-header-link:hover {
+        opacity: 0.92;
+        text-shadow: 0 0 24px currentColor;
+      }
+
+      @media (hover: hover) {
+        .sub-btn:hover {
+          color: #ffffff;
+        }
+      }
+
+      /* Distinct active text glows matching the 3 pillar colors */
+      .sub-entry.selected.exp .sub-btn {
+        color: #54bfff;
+        text-shadow:
+          0 0 22px rgba(84, 191, 255, 0.6),
+          0 0 7px rgba(140, 220, 255, 0.42);
+      }
+
+      .sub-entry.selected.edu .sub-btn {
+        color: #e4deff;
+        text-shadow:
+          0 0 22px rgba(212, 200, 255, 0.58),
+          0 0 7px rgba(238, 232, 255, 0.42);
+      }
+
+      .sub-entry.selected.proj .sub-btn {
+        color: #6bf2cb;
+        text-shadow:
+          0 0 22px rgba(94, 242, 200, 0.56),
+          0 0 7px rgba(164, 252, 226, 0.42);
+      }
+
+      /* Pure feathered frosted-blur veil anchored directly over the lower-middle of the 3D city on all aspect ratios */
+      .detail-glass {
+        position: fixed;
+        z-index: 10;
+        left: 30.5%;
+        top: 56%;
+        width: min(475px, 44vw);
+        padding: 20px 22px;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        opacity: 0;
+        pointer-events: none;
+        transform: translate(-50%, calc(-45% + 4px));
+        transition:
+          opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .detail-glass::before {
+        content: '';
+        position: absolute;
+        inset: -32px -40px;
+        z-index: -1;
+        pointer-events: none;
+        border-radius: 30px;
+        backdrop-filter: blur(26px);
+        -webkit-backdrop-filter: blur(26px);
+        background: radial-gradient(
+          ellipse 76% 76% at 50% 50%,
+          rgba(2, 6, 16, 0.9) 0%,
+          rgba(2, 6, 16, 0.72) 58%,
+          rgba(2, 6, 16, 0.0) 100%
+        );
+        mask-image: radial-gradient(ellipse 78% 78% at 50% 50%, #000 50%, transparent 100%);
+        -webkit-mask-image: radial-gradient(ellipse 78% 78% at 50% 50%, #000 50%, transparent 100%);
+      }
+
+      .detail-glass.visible {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translate(-50%, -45%);
+      }
+
+      .detail-inner {
+        opacity: 1;
+        transition: opacity 0.13s ease;
+      }
+
+      .detail-inner.fading {
+        opacity: 0;
+      }
+
+      .detail-header {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-size: clamp(20px, 1.8vw, 23px);
+        font-weight: 400;
+        letter-spacing: 0.025em;
+        color: #54bfff;
+        text-shadow: 0 0 18px rgba(84, 191, 255, 0.5);
+      }
+
+      .detail-glass.edu .detail-header {
+        color: #e4deff;
+        text-shadow: 0 0 18px rgba(212, 200, 255, 0.48);
+      }
+
+      .detail-glass.proj .detail-header {
+        color: #6bf2cb;
+        text-shadow: 0 0 18px rgba(94, 242, 200, 0.48);
+      }
+
+      .detail-date {
+        margin-top: 6px;
+        font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12.5px;
+        font-weight: 300;
+        letter-spacing: 0.06em;
+        color: rgba(220, 235, 255, 0.72);
+      }
+
+      .detail-bullets {
+        list-style: none;
+        margin-top: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .detail-bullets li {
+        font-size: 14px;
+        font-weight: 300;
+        line-height: 1.62;
+        letter-spacing: 0.012em;
+        color: rgba(240, 247, 255, 0.92);
+        padding-left: 14px;
+        position: relative;
+      }
+
+      .detail-bullets li::before {
+        content: '–';
+        position: absolute;
+        left: 0;
+        color: rgba(180, 215, 255, 0.45);
+      }
+
+      .metric {
+        color: #ffffff;
+        font-weight: 500;
+      }
+
+      .bare-links {
+        margin-top: 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .bare-link {
+        color: rgba(255, 255, 255, 0.74);
+        text-decoration: none;
+        font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        font-weight: 300;
+        letter-spacing: 0.08em;
+        transition:
+          color 0.16s ease,
+          text-shadow 0.16s ease;
+      }
+
+      .bare-link:hover {
+        color: #54bfff;
+        text-shadow: 0 0 14px rgba(84, 191, 255, 0.55);
+      }
+
+      .bare-link.prominent {
+        color: #6bf2cb;
+        font-size: 11.5px;
+        letter-spacing: 0.09em;
+        text-shadow: 0 0 16px rgba(94, 242, 200, 0.48);
+      }
+
+      .bare-link.prominent:hover {
+        color: #b8ffea;
+        text-shadow: 0 0 22px rgba(94, 242, 200, 0.78);
+      }
+
+      .detail-glass.exp .bare-link.prominent {
+        color: #54bfff;
+        text-shadow: 0 0 16px rgba(84, 191, 255, 0.5);
+      }
+
+      .detail-glass.exp .bare-link.prominent:hover {
+        color: #bce4ff;
+        text-shadow: 0 0 22px rgba(84, 191, 255, 0.8);
+      }
+
+      /* About bare typography */
+      .about-name {
+        font-size: clamp(22px, 2.2vw, 28px);
+        font-weight: 300;
+        letter-spacing: 0.03em;
+        color: #54bfff;
+        text-shadow:
+          0 0 22px rgba(84, 191, 255, 0.58),
+          0 0 7px rgba(140, 220, 255, 0.42);
+      }
+
+      .about-role {
+        margin-top: 6px;
+        font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11.5px;
+        font-weight: 300;
+        letter-spacing: 0.1em;
+        color: rgba(255, 255, 255, 0.56);
+      }
+
+      .about-body {
+        margin-top: 16px;
+        font-size: 13px;
+        font-weight: 300;
+        line-height: 1.68;
+        letter-spacing: 0.015em;
+        color: rgba(255, 255, 255, 0.62);
+      }
+
+      .about-body + .about-body {
+        margin-top: 11px;
+        color: rgba(255, 255, 255, 0.48);
+      }
+
+      /* Minimal borderless pinned bottom bar: Pranav Bhusari left, GitHub · LinkedIn · Email right */
+      .bottombar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 0 44px 26px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        pointer-events: auto;
+      }
+
+      .bottom-brand {
+        appearance: none;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 300;
+        letter-spacing: 0.08em;
+        color: rgba(255, 255, 255, 0.56);
+        transition: color 0.2s ease;
+      }
+
+      .bottom-links {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .bottom-link {
+        color: rgba(255, 255, 255, 0.56);
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 300;
+        letter-spacing: 0.06em;
+        transition: color 0.2s ease;
+      }
+
+      .bottom-sep {
+        color: rgba(255, 255, 255, 0.24);
+        font-size: 12px;
+        pointer-events: none;
+      }
+
+      @media (hover: hover) {
+        .bottom-brand:hover,
+        .bottom-link:hover {
+          color: #ffffff;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .topbar {
+          top: max(16px, env(safe-area-inset-top));
+          left: 20px;
+          right: 20px;
+          gap: 10px;
+        }
+
+        .brand {
+          font-size: 12px;
+          letter-spacing: 0.11em;
+        }
+
+        .crumb {
+          font-size: 11px;
+          letter-spacing: 0.08em;
+        }
+
+        .clock {
+          font-size: 10.5px;
+          letter-spacing: 0.05em;
+          white-space: nowrap;
+        }
+
+        .right-stage {
+          top: 50vh;
+          left: 24px;
+          right: 24px;
+          transform: none;
+          width: auto;
+          max-height: calc(50vh - 72px);
+          overflow-y: auto;
+          -webkit-overflow-scrolling: touch;
+          padding-bottom: 12px;
+          transition: opacity 0.2s ease;
+        }
+
+        body.detail-open .right-stage {
+          opacity: 0;
+          pointer-events: none;
+        }
+
+        .bottombar {
+          padding: 0 20px max(18px, env(safe-area-inset-bottom));
+        }
+
+        .bottom-brand,
+        .bottom-link {
+          font-size: 11.5px;
+          padding: 4px 0;
+        }
+
+        .city-key {
+          margin-bottom: 14px;
+          gap: 14px;
+        }
+
+        .key-item {
+          padding: 6px 2px;
+          font-size: 11px;
+        }
+
+        .root-list {
+          gap: 12px;
+        }
+
+        .menu-item {
+          font-size: 24px;
+          padding: 4px 0;
+        }
+
+        .root-desc {
+          margin-top: 12px;
+        }
+
+        .sub-list {
+          gap: 10px;
+        }
+
+        .sub-btn {
+          font-size: 17px;
+          padding: 5px 0;
+        }
+
+        .detail-glass {
+          left: 50%;
+          top: 57%;
+          width: min(370px, calc(100vw - 28px));
+          overflow: visible;
+          padding: 16px 18px;
+          transform: translate(-50%, calc(-50% + 4px));
+        }
+
+        .detail-glass.visible {
+          transform: translate(-50%, -50%);
+        }
+
+        .detail-inner {
+          max-height: 54vh;
+          overflow-y: auto;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+        }
+
+        .detail-inner::-webkit-scrollbar {
+          display: none;
+        }
+
+        .detail-bullets li {
+          font-size: 13.5px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas-host" aria-hidden="true"></div>
+
+    <div class="hud">
+      <header class="topbar">
+        <div class="brand-wrap">
+          <button type="button" class="brand" id="btn-home">pranav bhusari</button>
+          <span class="crumb" id="crumb"></span>
+        </div>
+        <span class="clock" id="clock"></span>
+      </header>
+
+      <main class="right-stage" aria-live="polite">
+        <nav class="city-key" id="city-key" aria-label="Districts">
+          <button type="button" class="key-item" data-key="exp"><span class="key-dot exp" aria-hidden="true"></span>experience</button>
+          <button type="button" class="key-item" data-key="edu"><span class="key-dot edu" aria-hidden="true"></span>education</button>
+          <button type="button" class="key-item" data-key="proj"><span class="key-dot proj" aria-hidden="true"></span>projects</button>
+        </nav>
+
+        <!-- ROOT VIEW -->
+        <section class="view active" id="view-root" aria-label="Root Menu">
+          <nav class="root-list" id="root-list"></nav>
+          <p class="root-desc" id="root-desc"></p>
+        </section>
+
+        <!-- BROWSER (PROJECTS) VIEW -->
+        <section class="view" id="view-browser" aria-label="Projects">
+          <nav class="sub-list" id="project-list"></nav>
+        </section>
+
+        <!-- EXPERIENCE VIEW -->
+        <section class="view" id="view-experience" aria-label="Experience">
+          <nav class="sub-list" id="experience-list"></nav>
+        </section>
+
+        <!-- EDUCATION VIEW -->
+        <section class="view" id="view-education" aria-label="Education">
+          <nav class="sub-list" id="education-list"></nav>
+        </section>
+
+        <!-- ABOUT VIEW -->
+        <section class="view" id="view-about" aria-label="About">
+          <h1 class="about-name">Pranav Bhusari</h1>
+          <p class="about-role">AI/ML Cybersecurity Researcher</p>
+          <p class="about-body">
+            Full-stack ML and security researcher building agentic security control planes, air-gapped LLMs for code
+            generation and document translation (Metano AI, Parsons Cromulence), and city-scale IoT networks (STEM Net).
+          </p>
+          <p class="about-body">
+            From large-scale dataset curation and LoRA/QLoRA fine-tuning down to C network sensors, embedded systems,
+            and LoRaWAN gateways.
+          </p>
+          <div class="bare-links">
+            <a class="bare-link" href="https://github.com/pbhusari" target="_blank" rel="noreferrer">github ↗</a>
+            <a class="bare-link" href="https://www.linkedin.com/in/pranav-bhusari/" target="_blank" rel="noreferrer">linkedin ↗</a>
+            <a class="bare-link" href="mailto:pranavbhusari2013@gmail.com">email ↗</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="bottombar">
+        <button type="button" class="bottom-brand" id="btn-footer-home">Pranav Bhusari</button>
+        <nav class="bottom-links" aria-label="Contact Links">
+          <a class="bottom-link" href="https://github.com/pbhusari" target="_blank" rel="noreferrer">GitHub</a>
+          <span class="bottom-sep" aria-hidden="true">·</span>
+          <a class="bottom-link" href="https://www.linkedin.com/in/pranav-bhusari/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <span class="bottom-sep" aria-hidden="true">·</span>
+          <a class="bottom-link" href="mailto:pranavbhusari2013@gmail.com">Email</a>
+        </nav>
+      </footer>
+    </div>
+
+    <!-- Very minimal feathered frosted-blur detail veil persistently mounted over the lower-middle city -->
+    <article class="detail-glass" id="detail-glass" role="dialog" aria-labelledby="detail-header" aria-hidden="true">
+      <div class="detail-inner" id="detail-inner">
+        <h2 class="detail-header" id="detail-header"></h2>
+        <p class="detail-date" id="detail-date"></p>
+        <ul class="detail-bullets" id="detail-bullets"></ul>
+        <div class="bare-links" id="detail-links"></div>
+      </div>
+    </article>
+
+    <noscript>
+      <main style="max-width: 720px; margin: 48px auto; padding: 0 24px; color: #e6e6e6; line-height: 1.65;">
+        <h1>Pranav Bhusari — AI/ML Security Researcher</h1>
+        <p>
+          Full-stack ML and security researcher building agentic security control planes, air-gapped LLMs, evolutionary
+          duel AI (Impulse), and city-scale IoT networks (STEM Net).
+        </p>
+        <h2>Experience</h2>
+        <ul>
+          <li>
+            <strong><a href="https://metano.ai" style="color: #54bfff;">Metano AI</a></strong> — AI/ML Security
+            Researcher (May 2026 – Present): Two-stage LLM agent threat detector, guardrail benchmarking and LoRA/QLoRA
+            fine-tuning, DLP/PII LLM validation, MCP OAuth, and natural-language security CLI.
+          </li>
+          <li>
+            <strong>Parsons, Cromulence</strong> — AI/ML Cybersecurity Researcher (Sept 2024 – Dec 2025): Designed and
+            deployed LLM-based systems for specialized government applications in air-gapped environments; large-scale
+            dataset curation for pretraining, supervised fine-tuning (LoRA/PEFT), and RL (GRPO); inference and training
+            optimization across PyTorch, vLLM, DeepSpeed, and FSDP.
+          </li>
+          <li>
+            <strong>Peraton Labs</strong> — Security Engineer (Jan 2023 – Dec 2023): High-speed C/Bash/ELK NIDS for
+            microsecond packet-timing fingerprinting and CORE RIPv2/IPsec routing defense.
+          </li>
+          <li>
+            <strong>Lawrence Livermore National Laboratories</strong> — Engineering Intern (July 2020 – Aug 2020):
+            Cross-program executive analytics dashboard (Denodo, Tableau) across $500M in funding.
+          </li>
+        </ul>
+        <h2>Education</h2>
+        <ul>
+          <li>
+            <strong>M.S., Computer &amp; Information Technology</strong> — Purdue University (Aug 2024, CERIAS):
+            Graduate ML &amp; security systems research; built a 5-stage Grad NLP SemEval 2017 phonetic pun-analysis
+            pipeline (ARPABET/IPA, Lesk WSD, GPT-3 explanation, composite scoring).
+          </li>
+          <li>
+            <strong>B.S., Cybersecurity</strong> — Purdue University (Aug 2024, Summa Cum Laude, 3.8 GPA): 4-zone
+            vSphere/pfSense/AD/BIND enterprise network capstone; distributed Security Onion (Snort, Suricata, Zeek) IDS
+            lab; Nessus/nmap-vulners vulnerability assessment &amp; remediation on Metasploitable.
+          </li>
+        </ul>
+        <h2>Projects</h2>
+        <ul>
+          <li>
+            <strong><a href="https://impulse.pranavbhusari.com/ai" style="color: #6bf2cb;">Impulse</a></strong> —
+            Interactive 180Hz 3D arena sandbox where two evolutionary Quake/CPMA duel AIs battle live in your browser.
+          </li>
+          <li>
+            <strong><a href="https://devpost.com/software/stemm-network" style="color: #6bf2cb;">STEM Net</a></strong> —
+            1st globally at Microsoft Azure IoT Hack for Sustainability ($110K backing); city-scale ESP32/LoRaWAN/Azure
+            IoT Hub soil-moisture network.
+          </li>
+          <li>
+            <strong><a href="https://github.com/pbhusari/agentic-security-coffeeshop-demo" style="color: #6bf2cb;">Agentic Security — Coffee Shop Demo</a></strong>
+            — Runtime PEP/PDP security control plane targeting OWASP Agentic AI Top 10.
+          </li>
+          <li>
+            <strong><a href="https://github.com/pbhusari/lanl-medallion-etl" style="color: #6bf2cb;">LANL Medallion ETL</a></strong>
+            — Databricks Delta Lake Medallion ETL ingesting 1.65B LANL cybersecurity events.
+          </li>
+          <li>
+            <strong><a href="https://github.com/pbhusari/betaFundHackathon" style="color: #6bf2cb;">SkyAugment</a></strong>,
+            <strong><a href="https://github.com/pbhusari/agentic-obsidian-research" style="color: #6bf2cb;">VANTAGE</a></strong>,
+            <strong><a href="https://github.com/pbhusari/monarch-caltrain" style="color: #6bf2cb;">Monarch Caltrain</a></strong>.
+          </li>
+        </ul>
+        <p>
+          <a href="https://github.com/pbhusari" style="color: #54bfff;">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/pranav-bhusari/" style="color: #54bfff;">LinkedIn</a> ·
+          <a href="mailto:pranavbhusari2013@gmail.com" style="color: #54bfff;">Email</a> ·
+          <a href="https://pranavbhusari.com/connect/" style="color: #54bfff;">Connect</a>
+        </p>
+      </main>
+    </noscript>
+
+    <script type="module">
+      import * as THREE from 'three';
+
+      // ======================== REAL SUPERSET DATA (RESUME + PRANAVBHUSARI.COM + GITHUB) ========================
+      const ROOT_ITEMS = [
+        { id: 'projects', label: 'Projects', desc: 'Agentic security, IoT & open-source builds' },
+        { id: 'experience', label: 'Experience', desc: 'Research roles & security engineering' },
+        { id: 'about', label: 'About', desc: 'Bio, research focus & contact links' },
+      ];
+
+      // 4 Experience roles (Metano AI slightly taller than Parsons, Cromulence)
+      const EXPERIENCE_ITEMS = [
+        {
+          id: 'metano',
+          type: 'exp',
+          featured: true,
+          headerUrl: 'https://metano.ai',
+          title: 'Metano AI',
+          meta: 'AI/ML Security Researcher · May 2026 – Present',
+          bullets: [
+            'Two-stage LLM agent threat detector (lightweight screener + frontier escalation, Vertex + Bedrock, Terraform keyless STS) — cut detection LLM spend ~50%.',
+            'Benchmarked 21 guardrail models & LoRA/QLoRA fine-tuned screeners on A100/L4 — 48% fewer escalations at 97% recall.',
+            'Built DLP/PII LLM validator, debugged MCP OAuth (RFC 8414/DCR/PKCE), & NL security CLI — alert precision ~25% → ~83%.',
+          ],
+          links: [{ label: 'metano.ai ↗', url: 'https://metano.ai', prominent: true }],
+          col: -1.5,
+          row: -1.5,
+          topY: 7.05,
+        },
+        {
+          id: 'parsons',
+          type: 'exp',
+          title: 'Parsons, Cromulence',
+          meta: 'AI/ML Cybersecurity Researcher · Sept 2024 – Dec 2025',
+          bullets: [
+            'Designed and deployed LLM-based systems for specialized government applications in air-gapped environments.',
+            'Led large-scale dataset curation for pretraining, supervised fine-tuning (LoRA/PEFT), and RL (GRPO).',
+            'Built inference and training optimization workflows across PyTorch, vLLM, DeepSpeed, and FSDP.',
+          ],
+          col: -0.5,
+          row: -1.5,
+          topY: 6.6,
+        },
+        {
+          id: 'peraton',
+          type: 'exp',
+          title: 'Peraton Labs',
+          meta: 'Security Engineer · Jan 2023 – Dec 2023',
+          bullets: [
+            'Bespoke high-speed NIDS (C, Bash, ELK/Elasticsearch) for microsecond packet-timing fingerprinting.',
+            'Simulated RIPv2/IPsec routing attacks in CORE and mitigated via C hash-table caching.',
+          ],
+          col: -0.5,
+          row: -0.5,
+          topY: 5.95,
+        },
+        {
+          id: 'llnl',
+          type: 'exp',
+          title: 'Lawrence Livermore National Labs',
+          meta: 'Engineering Intern · July 2020 – Aug 2020',
+          bullets: [
+            'Cross-program executive analytics dashboard (Denodo, Tableau) informing decisions across $500M in funding.',
+          ],
+          col: -1.5,
+          row: 1.5,
+          topY: 4.65,
+        },
+      ];
+
+      // 2 Education degrees (violet-silver pillars)
+      const EDUCATION_ITEMS = [
+        {
+          id: 'purdue-ms',
+          type: 'edu',
+          title: 'M.S., Computer & Information Technology',
+          meta: 'Purdue University · West Lafayette, IN · Aug 2024 · CERIAS',
+          bullets: [
+            'Graduate research bridging machine learning systems, NLP, and cybersecurity engineering.',
+            'Built a 5-stage Grad NLP SemEval 2017 phonetic pun-analysis pipeline (ARPABET/IPA, Lesk WSD, GPT-3 explanation & composite scoring).',
+            'Focused on air-gapped ML systems, distributed security pipelines, and applied threat modeling.',
+          ],
+          col: -1.5,
+          row: 0.5,
+          topY: 5.65,
+        },
+        {
+          id: 'purdue-bs',
+          type: 'edu',
+          title: 'B.S., Cybersecurity',
+          meta: 'Purdue University · Aug 2024 · Summa Cum Laude · 3.8 GPA',
+          bullets: [
+            'Architected a 4-zone vSphere enterprise network capstone (pfSense, Active Directory forest, CentOS BIND DNS, DFS replication).',
+            'Deployed a distributed Security Onion IDS lab (Snort PF_RING, Suricata, Zeek, Elasticsearch) validated against live Kali floods & scans.',
+            'Executed Nessus & nmap-vulners vulnerability assessment, exploitation, hardening, and re-verification on Metasploitable 2 & 3.',
+          ],
+          col: -1.5,
+          row: -0.5,
+          topY: 6.3,
+        },
+      ];
+
+      // 7 real Project towers (Impulse, STEM Net, Agentic Security as tallest Project spires)
+      const PROJECT_ITEMS = [
+        {
+          id: 'impulse',
+          type: 'proj',
+          featured: true,
+          title: 'Impulse',
+          meta: '2026 · 180Hz Evolutionary Duel AI Sandbox',
+          bullets: [
+            'Interactive 180Hz 3D arena sandbox where two evolutionary Quake/CPMA duel AIs battle live in your browser.',
+            'Tuned across 84 parallel headless self-play matches on a physics-verified navmesh.',
+            'Real-time pathfinding and live DNA controls directly in the browser.',
+          ],
+          links: [{ label: 'LIVE NOW ↗ impulse.pranavbhusari.com/ai', url: 'https://impulse.pranavbhusari.com/ai', prominent: true }],
+          col: 0.5,
+          row: -1.5,
+          topY: 6.8,
+        },
+        {
+          id: 'stem-net',
+          type: 'proj',
+          title: 'STEM Net',
+          meta: 'May 2021 – June 2024 · 1st Globally · $110K Backing',
+          bullets: [
+            '1st place globally at Microsoft Azure IoT Hack for Sustainability ($100K Microsoft for Startups + $10K City of Boulder).',
+            'City-scale ESP32/LoRaWAN/MQTT/Azure IoT Hub soil-moisture network with .NET/C# SQL dashboard & 5-year battery study.',
+          ],
+          links: [{ label: 'devpost ↗', url: 'https://devpost.com/software/stemm-network' }],
+          col: 1.5,
+          row: -1.5,
+          topY: 6.4,
+        },
+        {
+          id: 'agentic-security',
+          type: 'proj',
+          title: 'Agentic Security',
+          meta: 'Coffee Shop Demo · May 2026 · Pinned',
+          bullets: [
+            'Runtime PEP/PDP security control plane targeting OWASP Agentic AI Top 10 (AA01/AA02/AA04/AA06).',
+            'Egress allowlists, prompt carrier scans, and provenance watermarks across 5 live replay attack traces.',
+          ],
+          links: [{ label: 'github ↗', url: 'https://github.com/pbhusari/agentic-security-coffeeshop-demo' }],
+          col: 0.5,
+          row: -0.5,
+          topY: 6.05,
+        },
+        {
+          id: 'lanl-etl',
+          type: 'proj',
+          title: 'LANL Medallion ETL',
+          meta: 'Apr 2026 · Databricks · 1.65B Events',
+          bullets: [
+            'Medallion ETL pipeline ingesting 1.65B LANL cybersecurity events into Bronze/Silver/Gold Delta Lake ML feature tables.',
+          ],
+          links: [{ label: 'github ↗', url: 'https://github.com/pbhusari/lanl-medallion-etl' }],
+          col: 1.5,
+          row: -0.5,
+          topY: 5.35,
+        },
+        {
+          id: 'skyaugment',
+          type: 'proj',
+          title: 'SkyAugment',
+          meta: 'May 2026 · Beta Super Hackathon',
+          bullets: [
+            'Generates photorealistic edge-case drone footage from Gazebo/ArduPilot sim frames via Z.AI + Seedance 2.0 (~$0.50/clip).',
+          ],
+          links: [{ label: 'github ↗', url: 'https://github.com/pbhusari/betaFundHackathon' }],
+          col: 0.5,
+          row: 0.5,
+          topY: 5.05,
+        },
+        {
+          id: 'vantage',
+          type: 'proj',
+          title: 'VANTAGE',
+          meta: 'May 2026 · Agentic Research Pipeline',
+          bullets: [
+            'Pulls top arXiv security papers, extracts threat primitives & clusters concepts into a linked Obsidian Dataview vault.',
+          ],
+          links: [{ label: 'github ↗', url: 'https://github.com/pbhusari/agentic-obsidian-research' }],
+          col: 1.5,
+          row: 0.5,
+          topY: 4.8,
+        },
+        {
+          id: 'monarch-caltrain',
+          type: 'proj',
+          title: 'Monarch Caltrain',
+          meta: 'May 2026 · GitHub Assistive Tech Hackathon',
+          bullets: [
+            'Tactile 87×40 braille-dot Caltrain route map for the HumanWare Monarch tablet with double-tap TTS station audio.',
+          ],
+          links: [{ label: 'github ↗', url: 'https://github.com/pbhusari/monarch-caltrain' }],
+          col: -0.5,
+          row: 1.5,
+          topY: 4.5,
+        },
+      ];
+
+      // 3 quiet ambient dark spires completing the 4×4 rectilinear city
+      const AMBIENT_CELLS = [
+        { col: -0.5, row: 0.5, topY: 5.0, type: 'exp' },
+        { col: 0.5, row: 1.5, topY: 3.95, type: 'exp' },
+        { col: 1.5, row: 1.5, topY: 3.7, type: 'proj' },
+      ];
+
+      // ======================== APP STATE ========================
+      let currentView = 'root'; // 'root' | 'projects' | 'experience' | 'education' | 'about'
+      let rootIdx = 0;
+      let projectIdx = 0;
+      let expIdx = 0;
+      let eduIdx = 0;
+      let hoveredTowerId = null;
+      let detailItem = null;
+      let cameraZoomImpulse = 0;
+
+      // ======================== WEBGL RENDERER ========================
+      const host = document.getElementById('canvas-host');
+      const renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: false,
+        powerPreference: 'high-performance',
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(host.clientWidth, host.clientHeight);
+      renderer.setClearColor(0x000000, 1);
+      renderer.autoClear = false;
+      host.appendChild(renderer.domElement);
+
+      // Desktop (>768px): generous wide gap between city and menu, shifted comfortably down-right inside a 1560px bound.
+      // Mobile (<=768px): center X and shift city up into top ~46%.
+      const DESKTOP_BOX_MAX_W = 1560;
+
+      function isMobileViewport() {
+        return host.clientWidth <= 768;
+      }
+
+      function getSplitShift() {
+        if (isMobileViewport()) return 0.0;
+        const w = Math.max(host.clientWidth, 1);
+        const boxW = Math.min(DESKTOP_BOX_MAX_W, w);
+        return (boxW * 0.215) / w;
+      }
+
+      function getShiftY() {
+        return isMobileViewport() ? 0.22 : -0.055;
+      }
+
+      // ======================== 1. LOCALIZED ELECTRIC-COBALT MIST BACKDROP ========================
+      const bgScene = new THREE.Scene();
+      const bgCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+      const bgMat = new THREE.ShaderMaterial({
+        depthWrite: false,
+        depthTest: false,
+        uniforms: {
+          uTime: { value: 0 },
+          uPointer: { value: new THREE.Vector2(0, 0) },
+          uResolution: { value: new THREE.Vector2(host.clientWidth, host.clientHeight) },
+          uShiftX: { value: getSplitShift() },
+          uShiftY: { value: getShiftY() },
+        },
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = vec4(position.xy, 0.9999, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime;
+          uniform vec2 uPointer;
+          uniform vec2 uResolution;
+          uniform float uShiftX;
+          uniform float uShiftY;
+          varying vec2 vUv;
+
+          float hash(vec2 p) {
+            return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+          }
+
+          float noise(vec2 p) {
+            vec2 i = floor(p);
+            vec2 f = fract(p);
+            f = f * f * (3.0 - 2.0 * f);
+            float a = hash(i);
+            float b = hash(i + vec2(1.0, 0.0));
+            float c = hash(i + vec2(0.0, 1.0));
+            float d = hash(i + vec2(1.0, 1.0));
+            return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+          }
+
+          float fbm(vec2 p) {
+            float v = 0.0;
+            float a = 0.5;
+            mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
+            for (int i = 0; i < 5; i++) {
+              v += a * noise(p);
+              p = rot * p * 2.03 + vec2(1.9, 7.3);
+              a *= 0.5;
+            }
+            return v;
+          }
+
+          void main() {
+            float aspect = uResolution.x / max(uResolution.y, 1.0);
+            vec2 p = vUv - 0.5;
+            p.x *= aspect;
+
+            vec2 center = vec2(-uShiftX * aspect, uShiftY - 0.055) + uPointer * 0.02;
+            vec2 d = p - center;
+            vec2 q = vec2(d.x * 0.86, d.y * 1.12);
+            float dist = length(q);
+
+            float t = uTime * 0.045;
+            vec2 warp = vec2(
+              fbm(q * 2.7 + vec2(t, -t * 0.6)),
+              fbm(q * 2.7 + vec2(-t * 0.5 + 3.7, t * 0.75 + 2.1))
+            );
+            float cloudA = fbm(q * 3.1 + (warp - 0.5) * 1.2 + vec2(t * 0.35, -t * 0.25));
+            float cloudB = fbm(q * 5.4 - (warp - 0.5) * 0.9 - vec2(t * 0.45, t * 0.4));
+
+            float outerMask = exp(-dist * dist * 8.4);
+            float innerMask = exp(-dist * dist * 17.0);
+            float coreMask = exp(-dist * dist * 34.0);
+
+            vec3 deepCobalt = vec3(0.012, 0.075, 0.52);
+            vec3 electricBlue = vec3(0.032, 0.24, 0.94);
+            vec3 mistGlow = vec3(0.10, 0.44, 1.0);
+
+            vec3 col = vec3(0.0);
+            col += deepCobalt * outerMask * (0.4 + 0.92 * cloudA);
+            col += electricBlue * innerMask * pow(cloudA * 0.62 + cloudB * 0.58, 1.3) * 1.3;
+            col += mistGlow * coreMask * (0.14 + 0.34 * cloudB);
+
+            col = max(col - 0.005, 0.0);
+            col += (hash(gl_FragCoord.xy) - 0.5) / 255.0;
+            col = max(col, 0.0);
+
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `,
+      });
+      bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), bgMat));
+
+      // ======================== 2. UNIFIED 4x4 RECTILINEAR ISOMETRIC CITY ========================
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(32, host.clientWidth / Math.max(host.clientHeight, 1), 0.1, 100);
+
+      let cameraDistScale = 1.0;
+
+      function updateCameraProjection() {
+        const w = host.clientWidth;
+        const h = Math.max(host.clientHeight, 1);
+        const aspect = w / h;
+        const mobile = isMobileViewport();
+        const shiftX = getSplitShift();
+        const shiftY = getShiftY();
+
+        camera.aspect = aspect;
+        if (mobile) {
+          // Pull camera back & widen FOV slightly on narrow portrait screens so all 16 pillars fit cleanly with zero clipping
+          camera.fov = 46;
+          cameraDistScale = Math.min(1.48, Math.max(1.12, 0.56 / Math.max(aspect, 0.36)));
+          camera.setViewOffset(w, h, 0, Math.round(h * shiftY), w, h);
+        } else {
+          camera.fov = 32;
+          cameraDistScale = 1.0;
+          camera.setViewOffset(w, h, Math.round(w * shiftX), Math.round(h * shiftY), w, h);
+        }
+        camera.updateProjectionMatrix();
+        bgMat.uniforms.uResolution.value.set(w, h);
+        bgMat.uniforms.uShiftX.value = shiftX;
+        bgMat.uniforms.uShiftY.value = shiftY;
+      }
+      updateCameraProjection();
+
+      // Generous isometric 3/4 framing (~38° pitch, ~34° yaw) so tallest spire breathes cleanly inside #000000
+      const CAM_BASE = new THREE.Vector3(8.9, 14.4, 12.8);
+      const LOOK_BASE = new THREE.Vector3(0.0, 3.85, 0.0);
+      camera.position.copy(CAM_BASE);
+      camera.lookAt(LOOK_BASE);
+
+      // 3-Color Architectural Pillar Shader with TRUE Transparent Volumetric Fog Dissolve:
+      // uType: 0.0 = Experience (vapor-blue), 1.0 = Education (moonlight violet-silver), 2.0 = Projects (emerald-aqua)
+      function createPillarMaterial(topY, typeCode, isAmbient) {
+        return new THREE.ShaderMaterial({
+          transparent: true,
+          depthWrite: true,
+          uniforms: {
+            uTime: { value: 0.0 },
+            uFocusGlow: { value: 0.0 },
+            uDim: { value: 1.0 },
+            uTopY: { value: topY },
+            uType: { value: typeCode },
+            uIsAmbient: { value: isAmbient ? 1.0 : 0.0 },
+          },
+          vertexShader: `
+            varying vec3 vNormal;
+            varying vec3 vWorldPos;
+            void main() {
+              vec4 wp = modelMatrix * vec4(position, 1.0);
+              vWorldPos = wp.xyz;
+              vNormal = normalize(mat3(modelMatrix) * normal);
+              gl_Position = projectionMatrix * viewMatrix * wp;
+            }
+          `,
+          fragmentShader: `
+            uniform float uTime;
+            uniform float uFocusGlow;
+            uniform float uDim;
+            uniform float uTopY;
+            uniform float uType;
+            uniform float uIsAmbient;
+            varying vec3 vNormal;
+            varying vec3 vWorldPos;
+
+            float hash(vec2 p) {
+              return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+            }
+
+            float noise(vec2 p) {
+              vec2 i = floor(p);
+              vec2 f = fract(p);
+              f = f * f * (3.0 - 2.0 * f);
+              float a = hash(i);
+              float b = hash(i + vec2(1.0, 0.0));
+              float c = hash(i + vec2(0.0, 1.0));
+              float d = hash(i + vec2(1.0, 1.0));
+              return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+            }
+
+            void main() {
+              vec3 n = normalize(vNormal);
+              float isTop = smoothstep(0.65, 0.96, n.y);
+              float keyLight = clamp(dot(n, normalize(vec3(-0.62, 0.46, 0.64))), 0.0, 1.0);
+              float sideRim = clamp(dot(n, normalize(vec3(0.72, 0.22, -0.58))), 0.0, 1.0);
+
+              // 3 distinct refined PS2 palettes
+              vec3 shadowSide;
+              vec3 litSide;
+              vec3 topCol;
+              vec3 focusTint;
+
+              if (uType < 0.5) {
+                // Experience: luminous cool vapor-blue / electric-cyan stone
+                shadowSide = vec3(0.07, 0.14, 0.28);
+                litSide = vec3(0.34, 0.58, 0.82);
+                topCol = vec3(0.72, 0.89, 1.00);
+                focusTint = vec3(0.24, 0.74, 1.00);
+              } else if (uType < 1.5) {
+                // Education: stark moonlight white / pale violet-silver
+                shadowSide = vec3(0.14, 0.13, 0.23);
+                litSide = vec3(0.58, 0.55, 0.74);
+                topCol = vec3(0.95, 0.92, 1.00);
+                focusTint = vec3(0.84, 0.78, 1.00);
+              } else {
+                // Projects: crisp pale emerald-aqua / seafoam-crystal
+                shadowSide = vec3(0.05, 0.18, 0.18);
+                litSide = vec3(0.24, 0.64, 0.56);
+                topCol = vec3(0.58, 0.96, 0.86);
+                focusTint = vec3(0.36, 0.96, 0.78);
+              }
+
+              vec3 sideCol = mix(shadowSide, litSide, keyLight);
+              sideCol = mix(sideCol, litSide * 0.48, sideRim * 0.42);
+              vec3 col = mix(sideCol, topCol, isTop);
+
+              // Ambient spires stay subtle dark architectural silhouettes
+              col *= mix(1.0, 0.42, uIsAmbient);
+
+              // District spotlighting & active tower highlight
+              col *= uDim;
+              col += focusTint * uFocusGlow * (0.26 + 0.36 * isTop);
+
+              // Creeping volumetric fog wave around lower/mid shafts
+              float t = uTime * 0.13;
+              float n1 = noise(vWorldPos.xz * 0.62 + vec2(t, -t * 0.7));
+              float n2 = noise(vWorldPos.xz * 1.28 - vec2(t * 0.55, t * 0.85));
+              float fogWave = (n1 * 0.65 + n2 * 0.35 - 0.5) * 1.05;
+              float y = vWorldPos.y + fogWave;
+
+              // Blend lower shafts smoothly into creeping cobalt mist before dissolving alpha to 0
+              float mistBand = smoothstep(5.0, 2.5, y) * (1.0 - isTop * 0.68);
+              vec3 cobaltMist = vec3(0.035, 0.22, 0.86) * (0.72 + 0.45 * n2);
+              col = mix(col, cobaltMist, clamp(mistBand * 0.66, 0.0, 0.72));
+
+              // TRUE alpha dissolve high up the lower shaft — ZERO opaque black edges!
+              float localFloor = min(2.05, uTopY - 1.7);
+              float localClear = min(4.3, uTopY - 0.15);
+              float alpha = smoothstep(localFloor, localClear, y);
+              alpha = pow(alpha, 1.25);
+              alpha = mix(alpha, max(alpha, 0.95), isTop);
+
+              if (alpha < 0.015) discard;
+
+              gl_FragColor = vec4(col, alpha);
+            }
+          `,
+        });
+      }
+
+      const GRID_STEP = 1.08;
+      const PILLAR_W = 0.68;
+      const BASE_FLOOR = -10.0;
+
+      const TYPE_CODE = { exp: 0.0, edu: 1.0, proj: 2.0 };
+
+      const ALL_CELLS = [
+        ...EXPERIENCE_ITEMS.map((item, idx) => ({
+          ...item,
+          kind: 'experience',
+          itemIdx: idx,
+          isAmbient: false,
+        })),
+        ...EDUCATION_ITEMS.map((item, idx) => ({
+          ...item,
+          kind: 'education',
+          itemIdx: idx,
+          isAmbient: false,
+        })),
+        ...PROJECT_ITEMS.map((item, idx) => ({
+          ...item,
+          kind: 'projects',
+          itemIdx: idx,
+          isAmbient: false,
+        })),
+        ...AMBIENT_CELLS.map((a, idx) => ({
+          ...a,
+          id: `ambient-${idx}`,
+          kind: 'ambient',
+          itemIdx: -1,
+          isAmbient: true,
+        })),
+      ].sort((a, b) => a.col + a.row - (b.col + b.row));
+
+      const cityGroup = new THREE.Group();
+      scene.add(cityGroup);
+
+      const hitMeshes = [];
+      const pillars = ALL_CELLS.map((cell, sortIdx) => {
+        const totalHeight = cell.topY - BASE_FLOOR;
+        const geo = new THREE.BoxGeometry(PILLAR_W, totalHeight, PILLAR_W);
+        const mat = createPillarMaterial(cell.topY, TYPE_CODE[cell.type], cell.isAmbient);
+        const mesh = new THREE.Mesh(geo, mat);
+        const x = cell.col * GRID_STEP;
+        const z = cell.row * GRID_STEP;
+        const baseCenterY = BASE_FLOOR + totalHeight * 0.5;
+        mesh.position.set(x, baseCenterY, z);
+        mesh.renderOrder = 10 + sortIdx;
+        mesh.userData = {
+          id: cell.id,
+          kind: cell.kind,
+          itemIdx: cell.itemIdx,
+        };
+        cityGroup.add(mesh);
+
+        if (!cell.isAmbient) {
+          hitMeshes.push(mesh);
+        }
+
+        return {
+          mesh,
+          mat,
+          baseCenterY,
+          id: cell.id,
+          kind: cell.kind,
+          type: cell.type,
+          itemIdx: cell.itemIdx,
+          isAmbient: cell.isAmbient,
+        };
+      });
+
+      // ======================== 3. LAYERED 3D VOLUMETRIC MIST WEAVING THROUGH THE CITY ========================
+      function createMistLayer(y, scale, speed, seed, intensity, order) {
+        const geo = new THREE.PlaneGeometry(scale, scale);
+        geo.rotateX(-Math.PI * 0.5);
+        const mat = new THREE.ShaderMaterial({
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          uniforms: {
+            uTime: { value: 0 },
+            uSpeed: { value: speed },
+            uSeed: { value: seed },
+            uIntensity: { value: intensity },
+          },
+          vertexShader: `
+            varying vec2 vUv;
+            void main() {
+              vUv = uv;
+              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+          `,
+          fragmentShader: `
+            uniform float uTime;
+            uniform float uSpeed;
+            uniform float uSeed;
+            uniform float uIntensity;
+            varying vec2 vUv;
+
+            float hash(vec2 p) {
+              return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+            }
+            float noise(vec2 p) {
+              vec2 i = floor(p);
+              vec2 f = fract(p);
+              f = f * f * (3.0 - 2.0 * f);
+              float a = hash(i);
+              float b = hash(i + vec2(1.0, 0.0));
+              float c = hash(i + vec2(0.0, 1.0));
+              float d = hash(i + vec2(1.0, 1.0));
+              return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+            }
+            float fbm(vec2 p) {
+              float v = 0.0;
+              float a = 0.5;
+              for (int i = 0; i < 4; i++) {
+                v += a * noise(p);
+                p = p * 2.04 + vec2(2.3, 5.7);
+                a *= 0.5;
+              }
+              return v;
+            }
+
+            void main() {
+              vec2 p = vUv - 0.5;
+              float r = length(p) * 2.0;
+              float radial = smoothstep(1.0, 0.12, r);
+              radial = radial * radial;
+
+              float t = uTime * uSpeed;
+              vec2 uv = p * 3.5 + vec2(uSeed * 3.1, uSeed * 1.7);
+              float w1 = fbm(uv + vec2(t, -t * 0.7));
+              float w2 = fbm(uv * 1.65 - vec2(t * 0.55, t * 0.85) + w1 * 0.75);
+              float wisps = smoothstep(0.22, 0.84, w2);
+
+              vec3 col = mix(vec3(0.02, 0.15, 0.72), vec3(0.11, 0.46, 1.0), w1);
+              float alpha = radial * wisps * uIntensity;
+              gl_FragColor = vec4(col * alpha, alpha);
+            }
+          `,
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.set(0.0, y, 0.0);
+        mesh.renderOrder = order;
+        scene.add(mesh);
+        return mat;
+      }
+
+      const mistLayers = [
+        createMistLayer(2.15, 10.2, 0.05, 1.3, 0.34, 30),
+        createMistLayer(2.95, 9.4, -0.044, 3.4, 0.25, 31),
+        createMistLayer(3.75, 8.5, 0.038, 5.9, 0.17, 32),
+        createMistLayer(4.45, 7.6, -0.032, 8.1, 0.1, 33),
+      ];
+
+      // ======================== 4. 3 REAL-TIME PS2 CLOCK ORBITERS (HOUR, MINUTE, SECOND) ========================
+      function createPinpointTexture() {
+        const size = 64;
+        const c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        const ctx = c.getContext('2d');
+        const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+        g.addColorStop(0.0, 'rgba(255, 255, 255, 1.0)');
+        g.addColorStop(0.14, 'rgba(205, 240, 255, 0.86)');
+        g.addColorStop(0.38, 'rgba(72, 175, 255, 0.22)');
+        g.addColorStop(1.0, 'rgba(0, 0, 0, 0.0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, size, size);
+        return new THREE.CanvasTexture(c);
+      }
+
+      const pinTex = createPinpointTexture();
+
+      // Synced directly to real live local time:
+      // Hour (1 rev / 12h), Minute (1 rev / 60m), Second (1 rev / 60s)
+      const CLOCK_ORBS = [
+        { role: 'hour', color: 0x7db8ff, r: 2.85, y: 5.45, arc: 0.42, headScale: 0.32, lineOpacity: 0.42 },
+        { role: 'minute', color: 0x54bfff, r: 3.2, y: 4.95, arc: 0.62, headScale: 0.3, lineOpacity: 0.5 },
+        { role: 'second', color: 0xd8f4ff, r: 3.55, y: 4.45, arc: 0.92, headScale: 0.28, lineOpacity: 0.6 },
+      ];
+
+      const clockOrbNodes = CLOCK_ORBS.map((cfg) => {
+        const c = new THREE.Color(cfg.color);
+        const sprite = new THREE.Sprite(
+          new THREE.SpriteMaterial({
+            map: pinTex,
+            color: c,
+            transparent: true,
+            opacity: 0.9,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+          })
+        );
+        sprite.scale.set(cfg.headScale, cfg.headScale, 1);
+        sprite.renderOrder = 36;
+        scene.add(sprite);
+
+        const segments = 64;
+        const positions = new Float32Array(segments * 3);
+        const colors = new Float32Array(segments * 3);
+        for (let i = 0; i < segments; i++) {
+          const fade = Math.pow(1 - i / (segments - 1), 2.6);
+          colors[i * 3] = c.r * fade;
+          colors[i * 3 + 1] = c.g * fade;
+          colors[i * 3 + 2] = c.b * fade;
+        }
+
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+        const line = new THREE.Line(
+          geo,
+          new THREE.LineBasicMaterial({
+            vertexColors: true,
+            transparent: true,
+            opacity: cfg.lineOpacity,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+          })
+        );
+        line.renderOrder = 35;
+        scene.add(line);
+        return { cfg, sprite, line, positions, segments };
+      });
+
+      function updateClockOrbiters() {
+        const now = new Date();
+        const ms = now.getMilliseconds();
+        const s = now.getSeconds() + ms / 1000;
+        const m = now.getMinutes() + s / 60;
+        const h = (now.getHours() % 12) + m / 60;
+
+        // Clockwise angles starting from 12 o'clock (-Z)
+        const angles = {
+          hour: (h / 12) * Math.PI * 2 - Math.PI * 0.5,
+          minute: (m / 60) * Math.PI * 2 - Math.PI * 0.5,
+          second: (s / 60) * Math.PI * 2 - Math.PI * 0.5,
+        };
+
+        for (let n = 0; n < clockOrbNodes.length; n++) {
+          const node = clockOrbNodes[n];
+          const a0 = angles[node.cfg.role];
+          const r = node.cfg.r;
+          const baseY = node.cfg.y;
+
+          const hx = Math.cos(a0) * r;
+          const hz = Math.sin(a0) * r;
+          const hy = baseY + Math.sin(a0 * 2.0) * 0.14;
+          node.sprite.position.set(hx, hy, hz);
+
+          const arr = node.positions;
+          for (let i = 0; i < node.segments; i++) {
+            const a = a0 - (i / (node.segments - 1)) * node.cfg.arc;
+            arr[i * 3] = Math.cos(a) * r;
+            arr[i * 3 + 1] = baseY + Math.sin(a * 2.0) * 0.14;
+            arr[i * 3 + 2] = Math.sin(a) * r;
+          }
+          node.line.geometry.attributes.position.needsUpdate = true;
+        }
+      }
+
+      // ======================== 3D RAYCASTING ON CITY TOWERS ========================
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2(0, 0);
+      const smoothPointer = new THREE.Vector2(0, 0);
+      const ndc = new THREE.Vector2(99, 99);
+
+      function hitTestCity(clientX, clientY) {
+        ndc.x = (clientX / window.innerWidth) * 2 - 1;
+        ndc.y = -(clientY / window.innerHeight) * 2 + 1;
+        raycaster.setFromCamera(ndc, camera);
+        const hits = raycaster.intersectObjects(hitMeshes, false);
+        for (let i = 0; i < hits.length; i++) {
+          if (hits[i].point.y > 2.35) {
+            return hits[i].object.userData;
+          }
+        }
+        return null;
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+        pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+        const hit = hitTestCity(e.clientX, e.clientY);
+        renderer.domElement.style.cursor = hit ? 'pointer' : 'default';
+        hoveredTowerId = hit ? hit.id : null;
+        if (hit && currentView === hit.kind) {
+          if (hit.kind === 'projects') setProjectIdx(hit.itemIdx);
+          else if (hit.kind === 'experience') setExpIdx(hit.itemIdx);
+          else if (hit.kind === 'education') setEduIdx(hit.itemIdx);
+        }
+      });
+
+      renderer.domElement.addEventListener('click', (e) => {
+        const hit = hitTestCity(e.clientX, e.clientY);
+        if (!hit) {
+          if (detailItem) {
+            closeDetail();
+          } else if (currentView !== 'root') {
+            cameraZoomImpulse = -0.4;
+            setView('root');
+          }
+          return;
+        }
+        cameraZoomImpulse = 0.65;
+        if (hit.kind === 'projects') {
+          setRootIdx(0);
+          setProjectIdx(hit.itemIdx);
+          setView('projects');
+          openDetail(PROJECT_ITEMS[hit.itemIdx]);
+        } else if (hit.kind === 'experience') {
+          setRootIdx(1);
+          setExpIdx(hit.itemIdx);
+          setView('experience');
+          openDetail(EXPERIENCE_ITEMS[hit.itemIdx]);
+        } else if (hit.kind === 'education') {
+          setEduIdx(hit.itemIdx);
+          setView('education');
+          openDetail(EDUCATION_ITEMS[hit.itemIdx]);
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        const w = host.clientWidth;
+        const h = Math.max(host.clientHeight, 1);
+        renderer.setSize(w, h);
+        updateCameraProjection();
+        positionDetailOverCity();
+      });
+
+      // ======================== DISTRICT SPOTLIGHT & FOCUS LOGIC ========================
+      function getTowerState(p) {
+        if (p.isAmbient) {
+          return { focus: 0.0, dim: currentView === 'root' ? 0.85 : 0.45 };
+        }
+
+        // Direct 3D hover highlight
+        const isHovered = hoveredTowerId === p.id;
+
+        if (currentView === 'projects') {
+          if (p.kind === 'projects') {
+            const isSel = p.itemIdx === projectIdx;
+            return { focus: isSel ? 1.0 : isHovered ? 0.45 : 0.0, dim: 1.0 };
+          }
+          return { focus: isHovered ? 0.35 : 0.0, dim: 0.34 };
+        }
+
+        if (currentView === 'experience') {
+          if (p.kind === 'experience') {
+            const isSel = p.itemIdx === expIdx;
+            return { focus: isSel ? 1.0 : isHovered ? 0.45 : 0.0, dim: 1.0 };
+          }
+          return { focus: isHovered ? 0.35 : 0.0, dim: 0.34 };
+        }
+
+        if (currentView === 'education') {
+          if (p.kind === 'education') {
+            const isSel = p.itemIdx === eduIdx;
+            return { focus: isSel ? 1.0 : isHovered ? 0.45 : 0.0, dim: 1.0 };
+          }
+          return { focus: isHovered ? 0.35 : 0.0, dim: 0.34 };
+        }
+
+        if (currentView === 'about') {
+          return { focus: isHovered ? 0.5 : 0.0, dim: p.type === 'edu' ? 0.95 : 0.55 };
+        }
+
+        // Root view: full 3-color city breathes alive, with subtle district lift for active root menu item
+        let rootResonance = 0.0;
+        if (rootIdx === 0 && p.type === 'proj') rootResonance = 0.28;
+        else if (rootIdx === 1 && (p.type === 'exp' || p.type === 'edu')) rootResonance = 0.24;
+        else if (rootIdx === 2 && p.type === 'edu') rootResonance = 0.32;
+
+        return {
+          focus: isHovered ? 0.85 : rootResonance,
+          dim: 1.0,
+        };
+      }
+
+      // ======================== ANIMATION LOOP ========================
+      const threeClock = new THREE.Clock();
+      let elapsed = 0;
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const dt = Math.min(threeClock.getDelta(), 0.033);
+        elapsed += dt;
+        const t = elapsed;
+
+        // Frame-rate-independent slow exponential damping for liquid, deep-water breathing
+        const ptrK = 1 - Math.exp(-dt * 2.2);
+        const pillarK = 1 - Math.exp(-dt * 2.6);
+
+        smoothPointer.lerp(pointer, ptrK);
+
+        bgMat.uniforms.uTime.value = t;
+        bgMat.uniforms.uPointer.value.copy(smoothPointer);
+
+        const yawOffset = smoothPointer.x * 0.4 + Math.sin(t * 0.14) * 0.14;
+        const pitchOffset = smoothPointer.y * 0.26 + Math.cos(t * 0.11) * 0.12;
+
+        const camOffX = (CAM_BASE.x - LOOK_BASE.x) * cameraDistScale;
+        const camOffY = (CAM_BASE.y - LOOK_BASE.y) * cameraDistScale;
+        const camOffZ = (CAM_BASE.z - LOOK_BASE.z) * cameraDistScale;
+
+        camera.position.set(
+          LOOK_BASE.x + camOffX + yawOffset,
+          LOOK_BASE.y + camOffY + pitchOffset,
+          LOOK_BASE.z + camOffZ - yawOffset * 0.55
+        );
+        camera.lookAt(
+          LOOK_BASE.x + smoothPointer.x * 0.12,
+          LOOK_BASE.y + smoothPointer.y * 0.08,
+          LOOK_BASE.z
+        );
+
+        for (let i = 0; i < pillars.length; i++) {
+          const p = pillars[i];
+          p.mat.uniforms.uTime.value = t;
+          const st = getTowerState(p);
+          p.mat.uniforms.uFocusGlow.value = THREE.MathUtils.lerp(p.mat.uniforms.uFocusGlow.value, st.focus, pillarK);
+          p.mat.uniforms.uDim.value = THREE.MathUtils.lerp(p.mat.uniforms.uDim.value, st.dim, pillarK);
+          p.mesh.position.y = THREE.MathUtils.lerp(p.mesh.position.y, p.baseCenterY + st.focus * 0.13, pillarK);
+        }
+
+        for (let m = 0; m < mistLayers.length; m++) {
+          mistLayers[m].uniforms.uTime.value = t;
+        }
+
+        updateClockOrbiters();
+
+        renderer.clear();
+        renderer.render(bgScene, bgCam);
+        renderer.clearDepth();
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      // ======================== HUD RENDERING & NAVIGATION ========================
+      const clockEl = document.getElementById('clock');
+      const crumbEl = document.getElementById('crumb');
+      const rootListEl = document.getElementById('root-list');
+      const rootDescEl = document.getElementById('root-desc');
+      const projectListEl = document.getElementById('project-list');
+      const expListEl = document.getElementById('experience-list');
+      const eduListEl = document.getElementById('education-list');
+      const keyItems = Array.from(document.querySelectorAll('#city-key .key-item'));
+
+      const VIEWS = {
+        root: document.getElementById('view-root'),
+        projects: document.getElementById('view-browser'),
+        experience: document.getElementById('view-experience'),
+        education: document.getElementById('view-education'),
+        about: document.getElementById('view-about'),
+      };
+
+      function updateClockText() {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        clockEl.textContent = `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())}  ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      }
+      updateClockText();
+      setInterval(updateClockText, 250);
+
+      // Build Root menu (descriptor stays in fixed slot below About — zero vertical flinch)
+      const rootEntries = ROOT_ITEMS.map((item, idx) => {
+        const entry = document.createElement('div');
+        entry.className = 'menu-entry';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'menu-item';
+        btn.textContent = item.label;
+
+        btn.addEventListener('mouseenter', () => setRootIdx(idx));
+        btn.addEventListener('focus', () => setRootIdx(idx));
+        btn.addEventListener('click', () => {
+          setRootIdx(idx);
+          enterCurrent();
+        });
+
+        entry.appendChild(btn);
+        rootListEl.appendChild(entry);
+        return { entry, btn };
+      });
+
+      const detailGlassEl = document.getElementById('detail-glass');
+      const detailInnerEl = document.getElementById('detail-inner');
+      const detailHeaderEl = document.getElementById('detail-header');
+      const detailDateEl = document.getElementById('detail-date');
+      const detailBulletsEl = document.getElementById('detail-bullets');
+      const detailLinksEl = document.getElementById('detail-links');
+      let swapTimer = null;
+
+      // Steady 3D anchor in the lower-middle of the 4x4 pillar city so the frosted veil
+      // sits cleanly across the lower-middle shafts while keeping the tall illuminated tops uncovered
+      const CITY_DETAIL_ANCHOR = new THREE.Vector3(0.05, 3.4, 0.3);
+      const anchorProj = new THREE.Vector3();
+
+      const STAR_SVG =
+        '<svg class="star-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l1.85 4.45 4.8.4-3.65 3.15 1.1 4.7L8 11.4 3.9 13.9l1.1-4.7L1.35 6.05l4.8-.4L8 1.2z"/></svg>';
+
+      function formatMetricText(str) {
+        return str.replace(
+          /(~?\$?\d+(?:\.\d+)?(?:[BMK%]|Hz|×\d+)?(?:\s*→\s*~?\d+(?:\.\d+)?%)?|\b1st\b)/g,
+          '<span class="metric">$1</span>'
+        );
+      }
+
+      function positionDetailOverCity() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const cardW = detailGlassEl.offsetWidth || Math.min(475, vw * 0.44);
+        const cardH = detailGlassEl.offsetHeight || 220;
+
+        if (vw <= 768) {
+          detailGlassEl.style.left = '50%';
+          detailGlassEl.style.top = '57%';
+          return;
+        }
+
+        // Project steady 3D city anchor through camera
+        anchorProj.copy(CITY_DETAIL_ANCHOR).project(camera);
+        let cx = (anchorProj.x * 0.5 + 0.5) * vw;
+        let cy = (-anchorProj.y * 0.5 + 0.5) * vh;
+
+        // Clamp horizontally so right edge stays >= 36px clear of the right-side menu
+        const menuLeft = vw * 0.5 + Math.min(140, vw * 0.09);
+        const minCx = 32 + cardW * 0.5;
+        const maxCx = Math.max(minCx, menuLeft - 36 - cardW * 0.5);
+        cx = Math.max(minCx, Math.min(cx, maxCx));
+
+        // Clamp vertically so upper pillar skyline stays uncovered above and bottom bar stays clear below
+        const minCy = vh * 0.38;
+        const maxCy = Math.max(minCy, vh - 78 - cardH * 0.55);
+        cy = Math.max(minCy, Math.min(cy, maxCy));
+
+        detailGlassEl.style.left = `${Math.round(cx)}px`;
+        detailGlassEl.style.top = `${Math.round(cy)}px`;
+      }
+
+      function populateDetailContent(item) {
+        detailGlassEl.classList.toggle('exp', item.type === 'exp');
+        detailGlassEl.classList.toggle('edu', item.type === 'edu');
+        detailGlassEl.classList.toggle('proj', item.type === 'proj');
+        const headerInner = item.featured ? `<span>${item.title}</span>${STAR_SVG}` : item.title;
+        detailHeaderEl.innerHTML = item.headerUrl
+          ? `<a class="detail-header-link" href="${item.headerUrl}" target="_blank" rel="noreferrer">${headerInner}</a>`
+          : headerInner;
+        detailDateEl.textContent = item.meta;
+        detailBulletsEl.innerHTML = item.bullets
+          .slice(0, 3)
+          .map((b) => `<li>${formatMetricText(b)}</li>`)
+          .join('');
+        if (item.links && item.links.length) {
+          detailLinksEl.style.display = 'inline-flex';
+          detailLinksEl.innerHTML = item.links
+            .map(
+              (l) =>
+                `<a class="bare-link${l.prominent ? ' prominent' : ''}" href="${l.url}" target="_blank" rel="noreferrer">${l.label}</a>`
+            )
+            .join('');
+        } else {
+          detailLinksEl.style.display = 'none';
+          detailLinksEl.innerHTML = '';
+        }
+      }
+
+      function openDetail(item) {
+        if (swapTimer) {
+          clearTimeout(swapTimer);
+          swapTimer = null;
+        }
+        const wasOpen = detailGlassEl.classList.contains('visible');
+        const isSameItem = detailItem && detailItem.id === item.id;
+        detailItem = item;
+        document.body.classList.add('detail-open');
+        detailGlassEl.setAttribute('aria-hidden', 'false');
+
+        if (wasOpen && !isSameItem) {
+          // Softly cross-fade inner text while keeping the frosted veil smoothly mounted
+          detailInnerEl.classList.add('fading');
+          swapTimer = setTimeout(() => {
+            populateDetailContent(item);
+            requestAnimationFrame(() => {
+              detailInnerEl.classList.remove('fading');
+            });
+          }, 110);
+        } else {
+          detailInnerEl.classList.remove('fading');
+          populateDetailContent(item);
+          requestAnimationFrame(() => {
+            detailGlassEl.classList.add('visible');
+          });
+        }
+      }
+
+      function closeDetail() {
+        if (swapTimer) {
+          clearTimeout(swapTimer);
+          swapTimer = null;
+        }
+        detailItem = null;
+        document.body.classList.remove('detail-open');
+        detailInnerEl.classList.remove('fading');
+        detailGlassEl.classList.remove('visible');
+        detailGlassEl.setAttribute('aria-hidden', 'true');
+      }
+
+      // Build Projects list (bare titles only — click / Enter opens frosted veil over city)
+      const projectEntries = PROJECT_ITEMS.map((proj, idx) => {
+        const entry = document.createElement('div');
+        entry.className = 'sub-entry proj';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sub-btn';
+        btn.innerHTML = proj.featured ? `<span>${proj.title}</span>${STAR_SVG}` : proj.title;
+
+        btn.addEventListener('mouseenter', () => setProjectIdx(idx));
+        btn.addEventListener('focus', () => setProjectIdx(idx));
+        btn.addEventListener('click', () => {
+          setProjectIdx(idx);
+          cameraZoomImpulse = 0.55;
+          openDetail(proj);
+        });
+
+        entry.appendChild(btn);
+        projectListEl.appendChild(entry);
+        return { entry, btn };
+      });
+
+      // Build Experience list (4 clean industry/lab roles)
+      const expEntries = EXPERIENCE_ITEMS.map((m, idx) => {
+        const entry = document.createElement('div');
+        entry.className = `sub-entry ${m.type}`;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sub-btn';
+        btn.innerHTML = m.featured ? `<span>${m.title}</span>${STAR_SVG}` : m.title;
+
+        btn.addEventListener('mouseenter', () => setExpIdx(idx));
+        btn.addEventListener('focus', () => setExpIdx(idx));
+        btn.addEventListener('click', () => {
+          setExpIdx(idx);
+          cameraZoomImpulse = 0.55;
+          openDetail(m);
+        });
+
+        entry.appendChild(btn);
+        expListEl.appendChild(entry);
+        return { entry, btn };
+      });
+
+      // Build Education list (2 clean degrees)
+      const eduEntries = EDUCATION_ITEMS.map((m, idx) => {
+        const entry = document.createElement('div');
+        entry.className = 'sub-entry edu';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sub-btn';
+        btn.textContent = m.title;
+
+        btn.addEventListener('mouseenter', () => setEduIdx(idx));
+        btn.addEventListener('focus', () => setEduIdx(idx));
+        btn.addEventListener('click', () => {
+          setEduIdx(idx);
+          cameraZoomImpulse = 0.55;
+          openDetail(m);
+        });
+
+        entry.appendChild(btn);
+        eduListEl.appendChild(entry);
+        return { entry, btn };
+      });
+
+      function setRootIdx(idx) {
+        rootIdx = (idx + ROOT_ITEMS.length) % ROOT_ITEMS.length;
+        rootEntries.forEach(({ entry, btn }, i) => {
+          const sel = i === rootIdx;
+          entry.classList.toggle('selected', sel);
+          btn.setAttribute('aria-current', sel ? 'true' : 'false');
+        });
+        rootDescEl.textContent = ROOT_ITEMS[rootIdx].desc;
+      }
+
+      function setProjectIdx(idx) {
+        projectIdx = (idx + PROJECT_ITEMS.length) % PROJECT_ITEMS.length;
+        projectEntries.forEach(({ entry, btn }, i) => {
+          const sel = i === projectIdx;
+          entry.classList.toggle('selected', sel);
+          btn.setAttribute('aria-current', sel ? 'true' : 'false');
+        });
+      }
+
+      function setExpIdx(idx) {
+        expIdx = (idx + EXPERIENCE_ITEMS.length) % EXPERIENCE_ITEMS.length;
+        expEntries.forEach(({ entry, btn }, i) => {
+          const sel = i === expIdx;
+          entry.classList.toggle('selected', sel);
+          btn.setAttribute('aria-current', sel ? 'true' : 'false');
+        });
+      }
+
+      function setEduIdx(idx) {
+        eduIdx = (idx + EDUCATION_ITEMS.length) % EDUCATION_ITEMS.length;
+        eduEntries.forEach(({ entry, btn }, i) => {
+          const sel = i === eduIdx;
+          entry.classList.toggle('selected', sel);
+          btn.setAttribute('aria-current', sel ? 'true' : 'false');
+        });
+      }
+
+      function updateCityKey() {
+        keyItems.forEach((el) => {
+          const k = el.dataset.key;
+          const isActive =
+            (currentView === 'experience' && k === 'exp') ||
+            (currentView === 'education' && k === 'edu') ||
+            (currentView === 'projects' && k === 'proj');
+          const isDim =
+            (currentView === 'experience' && k !== 'exp') ||
+            (currentView === 'education' && k !== 'edu') ||
+            (currentView === 'projects' && k !== 'proj');
+          el.classList.toggle('active', isActive);
+          el.classList.toggle('dim', isDim);
+        });
+      }
+
+      keyItems.forEach((el) => {
+        const k = el.dataset.key;
+        el.addEventListener('click', () => {
+          cameraZoomImpulse = 0.6;
+          if (k === 'exp') {
+            setRootIdx(1);
+            setView('experience');
+          } else if (k === 'edu') {
+            setView('education');
+          } else if (k === 'proj') {
+            setRootIdx(0);
+            setView('projects');
+          }
+        });
+      });
+
+      function setView(viewName) {
+        if (viewName !== currentView) {
+          closeDetail();
+        }
+        currentView = viewName;
+        Object.entries(VIEWS).forEach(([k, el]) => {
+          el.classList.toggle('active', k === viewName);
+        });
+        crumbEl.textContent = viewName === 'root' ? '' : `/ ${viewName}`;
+        updateCityKey();
+      }
+
+      function enterCurrent() {
+        cameraZoomImpulse = 0.7;
+        if (currentView === 'root') {
+          setView(ROOT_ITEMS[rootIdx].id);
+        } else if (currentView === 'projects') {
+          openDetail(PROJECT_ITEMS[projectIdx]);
+        } else if (currentView === 'experience') {
+          openDetail(EXPERIENCE_ITEMS[expIdx]);
+        } else if (currentView === 'education') {
+          openDetail(EDUCATION_ITEMS[eduIdx]);
+        }
+      }
+
+      function goBack() {
+        cameraZoomImpulse = -0.45;
+        if (detailItem) {
+          closeDetail();
+          return;
+        }
+        if (currentView !== 'root') {
+          setView('root');
+        } else if (rootIdx !== 0) {
+          setRootIdx(0);
+        }
+      }
+
+      document.getElementById('btn-home').addEventListener('click', () => setView('root'));
+      document.getElementById('btn-footer-home').addEventListener('click', () => setView('root'));
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (currentView === 'root') setRootIdx(rootIdx + 1);
+          else if (currentView === 'projects') {
+            setProjectIdx(projectIdx + 1);
+            if (detailItem) openDetail(PROJECT_ITEMS[projectIdx]);
+          } else if (currentView === 'experience') {
+            setExpIdx(expIdx + 1);
+            if (detailItem) openDetail(EXPERIENCE_ITEMS[expIdx]);
+          } else if (currentView === 'education') {
+            setEduIdx(eduIdx + 1);
+            if (detailItem) openDetail(EDUCATION_ITEMS[eduIdx]);
+          }
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (currentView === 'root') setRootIdx(rootIdx - 1);
+          else if (currentView === 'projects') {
+            setProjectIdx(projectIdx - 1);
+            if (detailItem) openDetail(PROJECT_ITEMS[projectIdx]);
+          } else if (currentView === 'experience') {
+            setExpIdx(expIdx - 1);
+            if (detailItem) openDetail(EXPERIENCE_ITEMS[expIdx]);
+          } else if (currentView === 'education') {
+            setEduIdx(eduIdx - 1);
+            if (detailItem) openDetail(EDUCATION_ITEMS[eduIdx]);
+          }
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          enterCurrent();
+        } else if (e.key === 'Escape' || e.key === 'Backspace') {
+          e.preventDefault();
+          goBack();
+        }
+      });
+
+      setRootIdx(0);
+      setProjectIdx(0);
+      setExpIdx(0);
+      setEduIdx(0);
+      setView('root');
+      positionDetailOverCity();
+    </script>
+  </body>
+</html>
