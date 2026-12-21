@@ -185,7 +185,7 @@
       /* Right-half bare typography stage with generous breathing gap from the 3D city — ZERO vertical jump */
       .right-stage {
         position: absolute;
-        top: 40vh;
+        top: clamp(180px, 29vh, 310px);
         left: calc(50% + min(140px, 9vw));
         width: min(460px, calc(50vw - min(140px, 9vw) - 44px));
         pointer-events: auto;
