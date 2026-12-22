@@ -633,7 +633,7 @@
         color: rgba(255, 255, 255, 0.48);
       }
 
-      /* Minimal borderless pinned bottom bar: Pranav Bhusari left, GitHub · LinkedIn · Email right */
+      /* Minimal borderless pinned bottom bar: GitHub · LinkedIn · Email right */
       .bottombar {
         position: absolute;
         left: 0;
@@ -642,28 +642,15 @@
         padding: 0 44px 26px;
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        pointer-events: auto;
-      }
-
-      .bottom-brand {
-        appearance: none;
-        border: 0;
-        outline: 0;
-        background: transparent;
-        cursor: pointer;
-        font-family: inherit;
-        font-size: 12px;
-        font-weight: 300;
-        letter-spacing: 0.08em;
-        color: rgba(255, 255, 255, 0.56);
-        transition: color 0.2s ease;
+        justify-content: flex-end;
+        pointer-events: none;
       }
 
       .bottom-links {
         display: inline-flex;
         align-items: center;
         gap: 10px;
+        pointer-events: auto;
       }
 
       .bottom-link {
@@ -682,7 +669,6 @@
       }
 
       @media (hover: hover) {
-        .bottom-brand:hover,
         .bottom-link:hover {
           color: #ffffff;
         }
@@ -734,7 +720,6 @@
           padding: 0 20px max(18px, env(safe-area-inset-bottom));
         }
 
-        .bottom-brand,
         .bottom-link {
           font-size: 11.5px;
           padding: 4px 0;
@@ -863,7 +848,6 @@
       </main>
 
       <footer class="bottombar">
-        <button type="button" class="bottom-brand" id="btn-footer-home">Pranav Bhusari</button>
         <nav class="bottom-links" aria-label="Contact Links">
           <a class="bottom-link" href="https://github.com/pbhusari" target="_blank" rel="noreferrer">GitHub</a>
           <span class="bottom-sep" aria-hidden="true">·</span>
@@ -2254,7 +2238,6 @@
       }
 
       document.getElementById('btn-home').addEventListener('click', () => setView('root'));
-      document.getElementById('btn-footer-home').addEventListener('click', () => setView('root'));
 
       window.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowDown') {
