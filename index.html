@@ -9,6 +9,11 @@
       content="Pranav Bhusari — AI/ML Security Researcher at Metano AI. Building agentic security control planes, evolutionary duel AI (Impulse), air-gapped LLMs, and city-scale IoT networks (STEM Net)."
     />
     <meta name="theme-color" content="#000000" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000614'/%3E%3Cpolygon points='16,4 26,10 16,16 6,10' fill='%2388d8ff'/%3E%3Cpolygon points='6,10 16,16 16,28 6,22' fill='%232e6ea8'/%3E%3Cpolygon points='26,10 16,16 16,28 26,22' fill='%23102648'/%3E%3C/svg%3E"
+    />
     <link rel="canonical" href="https://pranavbhusari.com/" />
     <meta property="og:title" content="Pranav Bhusari — AI/ML Security Researcher" />
     <meta
@@ -237,11 +242,12 @@
 
       .key-item.active {
         opacity: 1;
-        color: rgba(255, 255, 255, 0.94);
+        color: #ffffff;
+        text-shadow: 0 0 12px rgba(200, 232, 255, 0.42);
       }
 
       .key-item.dim {
-        opacity: 0.34;
+        opacity: 0.38;
       }
 
       .key-dot {
@@ -291,6 +297,7 @@
       }
 
       .menu-item {
+        position: relative;
         appearance: none;
         border: 0;
         outline: 0;
@@ -302,31 +309,70 @@
         font-weight: 300;
         line-height: 1.2;
         letter-spacing: 0.035em;
-        color: rgba(255, 255, 255, 0.78);
+        color: rgba(255, 255, 255, 0.72);
         text-align: left;
         transition:
-          color 0.35s ease,
-          text-shadow 0.42s ease,
-          opacity 0.35s ease;
+          color 0.26s ease,
+          text-shadow 0.3s ease,
+          opacity 0.26s ease,
+          transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .menu-item::before {
+        content: '';
+        position: absolute;
+        left: -12px;
+        top: 50%;
+        width: 2.5px;
+        height: 0.68em;
+        border-radius: 2px;
+        background: currentColor;
+        box-shadow: 0 0 12px currentColor;
+        opacity: 0;
+        transform: translateY(-50%) scaleY(0.35);
+        transition:
+          opacity 0.24s ease,
+          transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       .menu-entry:not(.selected) .menu-item {
-        opacity: 0.68;
+        opacity: 0.44;
       }
 
       @media (hover: hover) {
         .menu-entry:not(.selected) .menu-item:hover {
-          opacity: 1;
+          opacity: 0.88;
           color: #ffffff;
         }
       }
 
       .menu-entry.selected .menu-item {
-        color: #54bfff;
+        color: #74ceff;
+        font-weight: 400;
         opacity: 1;
+        transform: translateX(12px);
         text-shadow:
-          0 0 24px rgba(84, 191, 255, 0.65),
-          0 0 8px rgba(140, 220, 255, 0.48);
+          0 0 28px rgba(84, 191, 255, 0.82),
+          0 0 10px rgba(155, 228, 255, 0.62);
+      }
+
+      .menu-entry.selected[data-id='projects'] .menu-item {
+        color: #78ffe0;
+        text-shadow:
+          0 0 28px rgba(94, 242, 200, 0.78),
+          0 0 10px rgba(175, 255, 232, 0.58);
+      }
+
+      .menu-entry.selected[data-id='about'] .menu-item {
+        color: #e6e2ff;
+        text-shadow:
+          0 0 28px rgba(212, 200, 255, 0.76),
+          0 0 10px rgba(238, 232, 255, 0.58);
+      }
+
+      .menu-entry.selected .menu-item::before {
+        opacity: 1;
+        transform: translateY(-50%) scaleY(1);
       }
 
       /* Fixed-height root descriptor slot underneath About — ZERO layout shift on traversal */
@@ -337,7 +383,8 @@
         font-weight: 300;
         line-height: 1.48;
         letter-spacing: 0.04em;
-        color: rgba(255, 255, 255, 0.44);
+        color: rgba(220, 234, 252, 0.68);
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75);
         transition: opacity 0.25s ease;
         pointer-events: none;
       }
@@ -359,6 +406,7 @@
       }
 
       .sub-btn {
+        position: relative;
         appearance: none;
         border: 0;
         outline: 0;
@@ -370,15 +418,37 @@
         font-weight: 300;
         line-height: 1.25;
         letter-spacing: 0.03em;
-        color: rgba(255, 255, 255, 0.64);
+        color: rgba(255, 255, 255, 0.76);
         text-align: left;
         transition:
-          color 0.35s ease,
-          text-shadow 0.42s ease,
-          opacity 0.35s ease;
+          color 0.24s ease,
+          text-shadow 0.28s ease,
+          opacity 0.24s ease,
+          transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
         display: inline-flex;
         align-items: center;
         gap: 8px;
+      }
+
+      .sub-btn::before {
+        content: '';
+        position: absolute;
+        left: -12px;
+        top: 50%;
+        width: 2.5px;
+        height: 0.72em;
+        border-radius: 2px;
+        background: currentColor;
+        box-shadow: 0 0 12px currentColor;
+        opacity: 0;
+        transform: translateY(-50%) scaleY(0.35);
+        transition:
+          opacity 0.22s ease,
+          transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .sub-entry:not(.selected) .sub-btn {
+        opacity: 0.44;
       }
 
       .star-icon {
@@ -388,14 +458,24 @@
         display: inline-block;
         color: currentColor;
         filter: drop-shadow(0 0 6px currentColor);
+        transition: opacity 0.24s ease, filter 0.24s ease;
+      }
+
+      .sub-entry:not(.selected) .star-icon {
+        opacity: 0.48;
+      }
+
+      .sub-entry.selected .star-icon {
+        opacity: 1;
+        filter: drop-shadow(0 0 9px currentColor);
       }
 
       .sub-entry.exp .star-icon {
-        color: #54bfff;
+        color: #74ceff;
       }
 
       .sub-entry.proj .star-icon {
-        color: #6bf2cb;
+        color: #78ffe0;
       }
 
       .detail-header-link {
@@ -413,31 +493,43 @@
       }
 
       @media (hover: hover) {
-        .sub-btn:hover {
+        .sub-entry:not(.selected) .sub-btn:hover {
+          opacity: 0.88;
           color: #ffffff;
         }
       }
 
-      /* Distinct active text glows matching the 3 pillar colors */
+      /* Distinct high-contrast active text glows matching the 3 pillar colors */
+      .sub-entry.selected .sub-btn {
+        opacity: 1;
+        font-weight: 400;
+        transform: translateX(12px);
+      }
+
+      .sub-entry.selected .sub-btn::before {
+        opacity: 1;
+        transform: translateY(-50%) scaleY(1);
+      }
+
       .sub-entry.selected.exp .sub-btn {
-        color: #54bfff;
+        color: #82d4ff;
         text-shadow:
-          0 0 22px rgba(84, 191, 255, 0.6),
-          0 0 7px rgba(140, 220, 255, 0.42);
+          0 0 26px rgba(84, 191, 255, 0.82),
+          0 0 9px rgba(162, 230, 255, 0.62);
       }
 
       .sub-entry.selected.edu .sub-btn {
-        color: #e4deff;
+        color: #f4f0ff;
         text-shadow:
-          0 0 22px rgba(212, 200, 255, 0.58),
-          0 0 7px rgba(238, 232, 255, 0.42);
+          0 0 26px rgba(212, 200, 255, 0.78),
+          0 0 9px rgba(244, 240, 255, 0.62);
       }
 
       .sub-entry.selected.proj .sub-btn {
-        color: #6bf2cb;
+        color: #86ffde;
         text-shadow:
-          0 0 22px rgba(94, 242, 200, 0.56),
-          0 0 7px rgba(164, 252, 226, 0.42);
+          0 0 26px rgba(94, 242, 200, 0.78),
+          0 0 9px rgba(182, 255, 234, 0.6);
       }
 
       /* Pure feathered frosted-blur veil anchored directly over the lower-middle of the 3D city on all aspect ratios */
@@ -466,16 +558,16 @@
         z-index: -1;
         pointer-events: none;
         border-radius: 30px;
-        backdrop-filter: blur(26px);
-        -webkit-backdrop-filter: blur(26px);
+        backdrop-filter: blur(28px);
+        -webkit-backdrop-filter: blur(28px);
         background: radial-gradient(
-          ellipse 76% 76% at 50% 50%,
-          rgba(2, 6, 16, 0.9) 0%,
-          rgba(2, 6, 16, 0.72) 58%,
+          ellipse 78% 78% at 50% 50%,
+          rgba(2, 6, 16, 0.94) 0%,
+          rgba(2, 6, 16, 0.78) 60%,
           rgba(2, 6, 16, 0.0) 100%
         );
-        mask-image: radial-gradient(ellipse 78% 78% at 50% 50%, #000 50%, transparent 100%);
-        -webkit-mask-image: radial-gradient(ellipse 78% 78% at 50% 50%, #000 50%, transparent 100%);
+        mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 54%, transparent 100%);
+        -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 54%, transparent 100%);
       }
 
       .detail-glass.visible {
@@ -484,8 +576,36 @@
         transform: translate(-50%, -45%);
       }
 
+      .detail-close {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 32px;
+        height: 32px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        appearance: none;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 20px;
+        font-weight: 300;
+        line-height: 1;
+        color: rgba(220, 235, 255, 0.56);
+        transition: color 0.18s ease;
+        z-index: 2;
+      }
+
+      .detail-close:hover {
+        color: #ffffff;
+      }
+
       .detail-inner {
         opacity: 1;
+        user-select: text;
         transition: opacity 0.13s ease;
       }
 
@@ -497,21 +617,22 @@
         display: inline-flex;
         align-items: center;
         gap: 9px;
+        padding-right: 28px;
         font-size: clamp(20px, 1.8vw, 23px);
         font-weight: 400;
         letter-spacing: 0.025em;
-        color: #54bfff;
-        text-shadow: 0 0 18px rgba(84, 191, 255, 0.5);
+        color: #6bc8ff;
+        text-shadow: 0 0 18px rgba(84, 191, 255, 0.55);
       }
 
       .detail-glass.edu .detail-header {
-        color: #e4deff;
-        text-shadow: 0 0 18px rgba(212, 200, 255, 0.48);
+        color: #ebe6ff;
+        text-shadow: 0 0 18px rgba(212, 200, 255, 0.52);
       }
 
       .detail-glass.proj .detail-header {
-        color: #6bf2cb;
-        text-shadow: 0 0 18px rgba(94, 242, 200, 0.48);
+        color: #78ffe0;
+        text-shadow: 0 0 18px rgba(94, 242, 200, 0.52);
       }
 
       .detail-date {
@@ -520,7 +641,7 @@
         font-size: 12.5px;
         font-weight: 300;
         letter-spacing: 0.06em;
-        color: rgba(220, 235, 255, 0.72);
+        color: rgba(224, 238, 255, 0.8);
       }
 
       .detail-bullets {
@@ -536,7 +657,7 @@
         font-weight: 300;
         line-height: 1.62;
         letter-spacing: 0.012em;
-        color: rgba(240, 247, 255, 0.92);
+        color: rgba(242, 248, 255, 0.94);
         padding-left: 14px;
         position: relative;
       }
@@ -545,7 +666,7 @@
         content: '–';
         position: absolute;
         left: 0;
-        color: rgba(180, 215, 255, 0.45);
+        color: rgba(180, 215, 255, 0.55);
       }
 
       .metric {
@@ -561,42 +682,43 @@
       }
 
       .bare-link {
-        color: rgba(255, 255, 255, 0.74);
+        color: rgba(232, 242, 255, 0.88);
         text-decoration: none;
         font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
         font-size: 11px;
         font-weight: 300;
         letter-spacing: 0.08em;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
         transition:
           color 0.16s ease,
           text-shadow 0.16s ease;
       }
 
       .bare-link:hover {
-        color: #54bfff;
-        text-shadow: 0 0 14px rgba(84, 191, 255, 0.55);
+        color: #6bc8ff;
+        text-shadow: 0 0 14px rgba(84, 191, 255, 0.62);
       }
 
       .bare-link.prominent {
-        color: #6bf2cb;
+        color: #78ffe0;
         font-size: 11.5px;
         letter-spacing: 0.09em;
-        text-shadow: 0 0 16px rgba(94, 242, 200, 0.48);
+        text-shadow: 0 0 16px rgba(94, 242, 200, 0.52);
       }
 
       .bare-link.prominent:hover {
-        color: #b8ffea;
-        text-shadow: 0 0 22px rgba(94, 242, 200, 0.78);
+        color: #c2ffef;
+        text-shadow: 0 0 22px rgba(94, 242, 200, 0.82);
       }
 
       .detail-glass.exp .bare-link.prominent {
-        color: #54bfff;
-        text-shadow: 0 0 16px rgba(84, 191, 255, 0.5);
+        color: #6bc8ff;
+        text-shadow: 0 0 16px rgba(84, 191, 255, 0.55);
       }
 
       .detail-glass.exp .bare-link.prominent:hover {
-        color: #bce4ff;
-        text-shadow: 0 0 22px rgba(84, 191, 255, 0.8);
+        color: #c4e8ff;
+        text-shadow: 0 0 22px rgba(84, 191, 255, 0.84);
       }
 
       /* About bare typography */
@@ -604,10 +726,10 @@
         font-size: clamp(22px, 2.2vw, 28px);
         font-weight: 300;
         letter-spacing: 0.03em;
-        color: #54bfff;
+        color: #6bc8ff;
         text-shadow:
-          0 0 22px rgba(84, 191, 255, 0.58),
-          0 0 7px rgba(140, 220, 255, 0.42);
+          0 0 22px rgba(84, 191, 255, 0.62),
+          0 0 7px rgba(140, 220, 255, 0.46);
       }
 
       .about-role {
@@ -616,21 +738,24 @@
         font-size: 11.5px;
         font-weight: 300;
         letter-spacing: 0.1em;
-        color: rgba(255, 255, 255, 0.56);
+        color: rgba(220, 236, 255, 0.78);
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
       }
 
       .about-body {
-        margin-top: 16px;
-        font-size: 13px;
+        margin-top: 15px;
+        font-size: 13.5px;
         font-weight: 300;
-        line-height: 1.68;
+        line-height: 1.65;
         letter-spacing: 0.015em;
-        color: rgba(255, 255, 255, 0.62);
+        color: rgba(236, 244, 255, 0.86);
+        text-shadow: 0 1px 12px rgba(0, 0, 0, 0.82);
+        user-select: text;
       }
 
       .about-body + .about-body {
         margin-top: 11px;
-        color: rgba(255, 255, 255, 0.48);
+        color: rgba(216, 232, 252, 0.74);
       }
 
       /* Minimal borderless pinned bottom bar: GitHub · LinkedIn · Email right */
@@ -654,16 +779,17 @@
       }
 
       .bottom-link {
-        color: rgba(255, 255, 255, 0.56);
+        color: rgba(230, 240, 255, 0.68);
         text-decoration: none;
         font-size: 12px;
         font-weight: 300;
         letter-spacing: 0.06em;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
         transition: color 0.2s ease;
       }
 
       .bottom-sep {
-        color: rgba(255, 255, 255, 0.24);
+        color: rgba(255, 255, 255, 0.28);
         font-size: 12px;
         pointer-events: none;
       }
@@ -676,39 +802,63 @@
 
       @media (max-width: 768px) {
         .topbar {
-          top: max(16px, env(safe-area-inset-top));
-          left: 20px;
-          right: 20px;
-          gap: 10px;
+          top: max(14px, env(safe-area-inset-top));
+          left: 18px;
+          right: 18px;
+          gap: 8px;
+        }
+
+        .brand-wrap {
+          gap: 6px;
+          min-width: 0;
         }
 
         .brand {
-          font-size: 12px;
-          letter-spacing: 0.11em;
+          font-size: 11.5px;
+          letter-spacing: 0.09em;
+          white-space: nowrap;
         }
 
         .crumb {
-          font-size: 11px;
-          letter-spacing: 0.08em;
+          font-size: 10.5px;
+          letter-spacing: 0.06em;
+          white-space: nowrap;
         }
 
         .clock {
-          font-size: 10.5px;
-          letter-spacing: 0.05em;
+          font-size: 10px;
+          letter-spacing: 0.03em;
           white-space: nowrap;
         }
 
         .right-stage {
-          top: 50vh;
-          left: 24px;
-          right: 24px;
+          top: 46vh;
+          top: 46dvh;
+          left: 22px;
+          right: 22px;
           transform: none;
           width: auto;
-          max-height: calc(50vh - 72px);
+          max-height: calc(54vh - 54px);
+          max-height: calc(54dvh - 54px - env(safe-area-inset-bottom));
           overflow-y: auto;
           -webkit-overflow-scrolling: touch;
-          padding-bottom: 12px;
+          scrollbar-width: none;
+          padding-left: 12px;
+          margin-left: -12px;
+          padding-bottom: 8px;
           transition: opacity 0.2s ease;
+        }
+
+        .right-stage::-webkit-scrollbar {
+          display: none;
+        }
+
+        body[data-view='about'] .right-stage {
+          top: 42.5vh;
+          top: 42.5dvh;
+          max-height: calc(57.5vh - 50px);
+          max-height: calc(57.5dvh - 50px - env(safe-area-inset-bottom));
+          padding-bottom: 4px;
         }
 
         body.detail-open .right-stage {
@@ -717,7 +867,7 @@
         }
 
         .bottombar {
-          padding: 0 20px max(18px, env(safe-area-inset-bottom));
+          padding: 0 20px max(16px, env(safe-area-inset-bottom));
         }
 
         .bottom-link {
@@ -726,12 +876,16 @@
         }
 
         .city-key {
-          margin-bottom: 14px;
+          margin-bottom: 12px;
           gap: 14px;
         }
 
+        body[data-view='about'] .city-key {
+          margin-bottom: 9px;
+        }
+
         .key-item {
-          padding: 6px 2px;
+          padding: 4px 2px;
           font-size: 11px;
         }
 
@@ -749,12 +903,42 @@
         }
 
         .sub-list {
-          gap: 10px;
+          gap: 7px;
         }
 
         .sub-btn {
-          font-size: 17px;
-          padding: 5px 0;
+          font-size: 16.5px;
+          padding: 4px 0;
+        }
+
+        .about-name {
+          font-size: 21px;
+          line-height: 1.15;
+        }
+
+        .about-role {
+          margin-top: 4px;
+          font-size: 11px;
+        }
+
+        .about-body {
+          margin-top: 10px;
+          font-size: 12.5px;
+          line-height: 1.5;
+        }
+
+        .about-body + .about-body {
+          margin-top: 8px;
+        }
+
+        #view-about .bare-links {
+          margin-top: 10px;
+          gap: 16px;
+        }
+
+        #view-about .bare-link {
+          font-size: 11.5px;
+          padding: 4px 0;
         }
 
         .detail-glass {
@@ -770,6 +954,15 @@
           transform: translate(-50%, -50%);
         }
 
+        .detail-close {
+          top: 8px;
+          right: 8px;
+          width: 36px;
+          height: 36px;
+          font-size: 22px;
+          color: rgba(232, 242, 255, 0.78);
+        }
+
         .detail-inner {
           max-height: 54vh;
           overflow-y: auto;
@@ -783,6 +976,7 @@
 
         .detail-bullets li {
           font-size: 13.5px;
+          line-height: 1.56;
         }
       }
     </style>
@@ -860,6 +1054,7 @@
 
     <!-- Very minimal feathered frosted-blur detail veil persistently mounted over the lower-middle city -->
     <article class="detail-glass" id="detail-glass" role="dialog" aria-labelledby="detail-header" aria-hidden="true">
+      <button type="button" class="detail-close" id="btn-detail-close" aria-label="Close details">×</button>
       <div class="detail-inner" id="detail-inner">
         <h2 class="detail-header" id="detail-header"></h2>
         <p class="detail-date" id="detail-date"></p>
@@ -1332,7 +1527,7 @@
 
       // 3-Color Architectural Pillar Shader with TRUE Transparent Volumetric Fog Dissolve:
       // uType: 0.0 = Experience (vapor-blue), 1.0 = Education (moonlight violet-silver), 2.0 = Projects (emerald-aqua)
-      function createPillarMaterial(topY, typeCode, isAmbient) {
+      function createPillarMaterial(topY, totalHeight, typeCode, isAmbient) {
         return new THREE.ShaderMaterial({
           transparent: true,
           depthWrite: true,
@@ -1341,13 +1536,17 @@
             uFocusGlow: { value: 0.0 },
             uDim: { value: 1.0 },
             uTopY: { value: topY },
+            uHalfW: { value: PILLAR_W * 0.5 },
+            uHalfH: { value: totalHeight * 0.5 },
             uType: { value: typeCode },
             uIsAmbient: { value: isAmbient ? 1.0 : 0.0 },
           },
           vertexShader: `
             varying vec3 vNormal;
             varying vec3 vWorldPos;
+            varying vec3 vLocalPos;
             void main() {
+              vLocalPos = position;
               vec4 wp = modelMatrix * vec4(position, 1.0);
               vWorldPos = wp.xyz;
               vNormal = normalize(mat3(modelMatrix) * normal);
@@ -1359,10 +1558,13 @@
             uniform float uFocusGlow;
             uniform float uDim;
             uniform float uTopY;
+            uniform float uHalfW;
+            uniform float uHalfH;
             uniform float uType;
             uniform float uIsAmbient;
             varying vec3 vNormal;
             varying vec3 vWorldPos;
+            varying vec3 vLocalPos;
 
             float hash(vec2 p) {
               return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -1396,31 +1598,46 @@
                 shadowSide = vec3(0.07, 0.14, 0.28);
                 litSide = vec3(0.34, 0.58, 0.82);
                 topCol = vec3(0.72, 0.89, 1.00);
-                focusTint = vec3(0.24, 0.74, 1.00);
+                focusTint = vec3(0.24, 0.78, 1.00);
               } else if (uType < 1.5) {
                 // Education: stark moonlight white / pale violet-silver
                 shadowSide = vec3(0.14, 0.13, 0.23);
                 litSide = vec3(0.58, 0.55, 0.74);
                 topCol = vec3(0.95, 0.92, 1.00);
-                focusTint = vec3(0.84, 0.78, 1.00);
+                focusTint = vec3(0.86, 0.80, 1.00);
               } else {
                 // Projects: crisp pale emerald-aqua / seafoam-crystal
                 shadowSide = vec3(0.05, 0.18, 0.18);
                 litSide = vec3(0.24, 0.64, 0.56);
                 topCol = vec3(0.58, 0.96, 0.86);
-                focusTint = vec3(0.36, 0.96, 0.78);
+                focusTint = vec3(0.36, 0.98, 0.80);
               }
 
               vec3 sideCol = mix(shadowSide, litSide, keyLight);
               sideCol = mix(sideCol, litSide * 0.48, sideRim * 0.42);
-              vec3 col = mix(sideCol, topCol, isTop);
+              vec3 capCol = mix(topCol, vec3(0.97, 0.99, 1.0), clamp(uFocusGlow * 0.46, 0.0, 0.68));
+              vec3 col = mix(sideCol, capCol, isTop);
 
               // Ambient spires stay subtle dark architectural silhouettes
               col *= mix(1.0, 0.42, uIsAmbient);
 
-              // District spotlighting & active tower highlight
+              // Cool/recede dimmed pillars toward slate so the active spotlight pillar pops cleanly
+              float luma = dot(col, vec3(0.299, 0.587, 0.114));
+              vec3 mutedCol = vec3(luma * 0.84, luma * 0.92, luma * 1.12);
+              col = mix(mutedCol, col, smoothstep(0.14, 0.86, uDim));
+
+              // District spotlighting & active tower crystal-rim highlight
+              float pulse = 0.93 + 0.07 * sin(uTime * 2.6);
+              float topBorder = max(abs(vLocalPos.x), abs(vLocalPos.z)) / uHalfW;
+              float topEdge = smoothstep(0.72, 0.99, topBorder);
+              float nearTopRidge = smoothstep(uHalfH - 0.18, uHalfH, vLocalPos.y);
+              float sideCorner = smoothstep(0.78, 0.99, min(abs(vLocalPos.x), abs(vLocalPos.z)) / uHalfW);
+              float upperFade = smoothstep(uTopY - 2.8, uTopY, vWorldPos.y);
+              float edgeGlow = max(topEdge * isTop, max(nearTopRidge, sideCorner * upperFade) * (1.0 - isTop));
+
               col *= uDim;
-              col += focusTint * uFocusGlow * (0.26 + 0.36 * isTop);
+              col += focusTint * uFocusGlow * pulse * (0.28 + 0.42 * isTop);
+              col += mix(focusTint, vec3(1.0), 0.55) * edgeGlow * clamp(uFocusGlow, 0.0, 1.5) * pulse * 0.68;
 
               // Creeping volumetric fog wave around lower/mid shafts
               float t = uTime * 0.13;
@@ -1430,7 +1647,7 @@
               float y = vWorldPos.y + fogWave;
 
               // Blend lower shafts smoothly into creeping cobalt mist before dissolving alpha to 0
-              float mistBand = smoothstep(5.0, 2.5, y) * (1.0 - isTop * 0.68);
+              float mistBand = smoothstep(5.0, 2.5, y) * (1.0 - isTop * 0.68) * (1.0 - clamp(uFocusGlow * 0.35, 0.0, 0.42));
               vec3 cobaltMist = vec3(0.035, 0.22, 0.86) * (0.72 + 0.45 * n2);
               col = mix(col, cobaltMist, clamp(mistBand * 0.66, 0.0, 0.72));
 
@@ -1439,7 +1656,7 @@
               float localClear = min(4.3, uTopY - 0.15);
               float alpha = smoothstep(localFloor, localClear, y);
               alpha = pow(alpha, 1.25);
-              alpha = mix(alpha, max(alpha, 0.95), isTop);
+              alpha = mix(alpha, max(alpha, 0.96), isTop);
 
               if (alpha < 0.015) discard;
 
@@ -1490,7 +1707,7 @@
       const pillars = ALL_CELLS.map((cell, sortIdx) => {
         const totalHeight = cell.topY - BASE_FLOOR;
         const geo = new THREE.BoxGeometry(PILLAR_W, totalHeight, PILLAR_W);
-        const mat = createPillarMaterial(cell.topY, TYPE_CODE[cell.type], cell.isAmbient);
+        const mat = createPillarMaterial(cell.topY, totalHeight, TYPE_CODE[cell.type], cell.isAmbient);
         const mesh = new THREE.Mesh(geo, mat);
         const x = cell.col * GRID_STEP;
         const z = cell.row * GRID_STEP;
@@ -1785,7 +2002,7 @@
       // ======================== DISTRICT SPOTLIGHT & FOCUS LOGIC ========================
       function getTowerState(p) {
         if (p.isAmbient) {
-          return { focus: 0.0, dim: currentView === 'root' ? 0.85 : 0.45 };
+          return { focus: 0.0, dim: currentView === 'root' ? 0.62 : 0.22, lift: 0.0 };
         }
 
         // Direct 3D hover highlight
@@ -1794,41 +2011,58 @@
         if (currentView === 'projects') {
           if (p.kind === 'projects') {
             const isSel = p.itemIdx === projectIdx;
-            return { focus: isSel ? 1.0 : isHovered ? 0.45 : 0.0, dim: 1.0 };
+            if (isSel) return { focus: 1.35, dim: 1.24, lift: 0.46 };
+            if (isHovered) return { focus: 0.55, dim: 0.78, lift: 0.16 };
+            return { focus: 0.0, dim: 0.44, lift: 0.0 };
           }
-          return { focus: isHovered ? 0.35 : 0.0, dim: 0.34 };
+          return { focus: isHovered ? 0.35 : 0.0, dim: isHovered ? 0.56 : 0.18, lift: isHovered ? 0.1 : 0.0 };
         }
 
         if (currentView === 'experience') {
           if (p.kind === 'experience') {
             const isSel = p.itemIdx === expIdx;
-            return { focus: isSel ? 1.0 : isHovered ? 0.45 : 0.0, dim: 1.0 };
+            if (isSel) return { focus: 1.35, dim: 1.24, lift: 0.46 };
+            if (isHovered) return { focus: 0.55, dim: 0.78, lift: 0.16 };
+            return { focus: 0.0, dim: 0.44, lift: 0.0 };
           }
-          return { focus: isHovered ? 0.35 : 0.0, dim: 0.34 };
+          return { focus: isHovered ? 0.35 : 0.0, dim: isHovered ? 0.56 : 0.18, lift: isHovered ? 0.1 : 0.0 };
         }
 
         if (currentView === 'education') {
           if (p.kind === 'education') {
             const isSel = p.itemIdx === eduIdx;
-            return { focus: isSel ? 1.0 : isHovered ? 0.45 : 0.0, dim: 1.0 };
+            if (isSel) return { focus: 1.35, dim: 1.24, lift: 0.46 };
+            if (isHovered) return { focus: 0.55, dim: 0.78, lift: 0.16 };
+            return { focus: 0.0, dim: 0.44, lift: 0.0 };
           }
-          return { focus: isHovered ? 0.35 : 0.0, dim: 0.34 };
+          return { focus: isHovered ? 0.35 : 0.0, dim: isHovered ? 0.56 : 0.18, lift: isHovered ? 0.1 : 0.0 };
         }
 
         if (currentView === 'about') {
-          return { focus: isHovered ? 0.5 : 0.0, dim: p.type === 'edu' ? 0.95 : 0.55 };
+          return {
+            focus: isHovered ? 0.65 : p.type === 'edu' ? 0.24 : 0.0,
+            dim: isHovered ? 1.05 : p.type === 'edu' ? 0.88 : 0.44,
+            lift: isHovered ? 0.18 : 0.0,
+          };
         }
 
-        // Root view: full 3-color city breathes alive, with subtle district lift for active root menu item
-        let rootResonance = 0.0;
-        if (rootIdx === 0 && p.type === 'proj') rootResonance = 0.28;
-        else if (rootIdx === 1 && (p.type === 'exp' || p.type === 'edu')) rootResonance = 0.24;
-        else if (rootIdx === 2 && p.type === 'edu') rootResonance = 0.32;
-
-        return {
-          focus: isHovered ? 0.85 : rootResonance,
-          dim: 1.0,
-        };
+        // Root view: spotlight the district matching the currently highlighted root menu item
+        if (isHovered) {
+          return { focus: 1.05, dim: 1.2, lift: 0.28 };
+        }
+        if (rootIdx === 0) {
+          return p.type === 'proj'
+            ? { focus: 0.62, dim: 1.15, lift: 0.18 }
+            : { focus: 0.0, dim: 0.42, lift: 0.0 };
+        }
+        if (rootIdx === 1) {
+          if (p.type === 'exp') return { focus: 0.62, dim: 1.15, lift: 0.18 };
+          if (p.type === 'edu') return { focus: 0.22, dim: 0.68, lift: 0.06 };
+          return { focus: 0.0, dim: 0.42, lift: 0.0 };
+        }
+        return p.type === 'edu'
+          ? { focus: 0.55, dim: 1.12, lift: 0.16 }
+          : { focus: 0.06, dim: 0.58, lift: 0.0 };
       }
 
       // ======================== ANIMATION LOOP ========================
@@ -1841,9 +2075,9 @@
         elapsed += dt;
         const t = elapsed;
 
-        // Frame-rate-independent slow exponential damping for liquid, deep-water breathing
+        // Frame-rate-independent damping: liquid pointer drift, crisp responsive pillar spotlight
         const ptrK = 1 - Math.exp(-dt * 2.2);
-        const pillarK = 1 - Math.exp(-dt * 2.6);
+        const pillarK = 1 - Math.exp(-dt * 5.0);
 
         smoothPointer.lerp(pointer, ptrK);
 
@@ -1874,7 +2108,7 @@
           const st = getTowerState(p);
           p.mat.uniforms.uFocusGlow.value = THREE.MathUtils.lerp(p.mat.uniforms.uFocusGlow.value, st.focus, pillarK);
           p.mat.uniforms.uDim.value = THREE.MathUtils.lerp(p.mat.uniforms.uDim.value, st.dim, pillarK);
-          p.mesh.position.y = THREE.MathUtils.lerp(p.mesh.position.y, p.baseCenterY + st.focus * 0.13, pillarK);
+          p.mesh.position.y = THREE.MathUtils.lerp(p.mesh.position.y, p.baseCenterY + st.lift, pillarK);
         }
 
         for (let m = 0; m < mistLayers.length; m++) {
@@ -1920,6 +2154,7 @@
       const rootEntries = ROOT_ITEMS.map((item, idx) => {
         const entry = document.createElement('div');
         entry.className = 'menu-entry';
+        entry.dataset.id = item.id;
 
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -2199,16 +2434,56 @@
         });
       });
 
-      function setView(viewName) {
+      const VIEW_PATHS = {
+        root: '/',
+        about: '/about',
+        projects: '/projects',
+        experience: '/experience',
+        education: '/education',
+      };
+
+      const VIEW_TITLES = {
+        root: 'Pranav Bhusari — AI/ML Security Researcher',
+        about: 'About — Pranav Bhusari',
+        projects: 'Projects — Pranav Bhusari',
+        experience: 'Experience — Pranav Bhusari',
+        education: 'Education — Pranav Bhusari',
+      };
+
+      function viewFromPath(pathname) {
+        const clean = (pathname || '/').replace(/\/+$/, '').toLowerCase() || '/';
+        if (clean === '/about') return 'about';
+        if (clean === '/projects') return 'projects';
+        if (clean === '/experience') return 'experience';
+        if (clean === '/education') return 'education';
+        return 'root';
+      }
+
+      const rightStageEl = document.querySelector('.right-stage');
+
+      function setView(viewName, { push = true } = {}) {
         if (viewName !== currentView) {
           closeDetail();
         }
         currentView = viewName;
+        document.body.dataset.view = viewName;
         Object.entries(VIEWS).forEach(([k, el]) => {
           el.classList.toggle('active', k === viewName);
         });
         crumbEl.textContent = viewName === 'root' ? '' : `/ ${viewName}`;
+        document.title = VIEW_TITLES[viewName] || VIEW_TITLES.root;
+        if (rightStageEl) rightStageEl.scrollTop = 0;
         updateCityKey();
+
+        if (push && window.location.protocol !== 'file:') {
+          const targetPath = VIEW_PATHS[viewName] || '/';
+          const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+          if (currentPath !== targetPath) {
+            try {
+              window.history.pushState({ view: viewName }, '', targetPath);
+            } catch (_) {}
+          }
+        }
       }
 
       function enterCurrent() {
@@ -2238,6 +2513,15 @@
       }
 
       document.getElementById('btn-home').addEventListener('click', () => setView('root'));
+      document.getElementById('btn-detail-close').addEventListener('click', closeDetail);
+
+      window.addEventListener('popstate', () => {
+        const nextView = viewFromPath(window.location.pathname);
+        if (nextView === 'projects') setRootIdx(0);
+        else if (nextView === 'experience') setRootIdx(1);
+        else if (nextView === 'about') setRootIdx(2);
+        setView(nextView, { push: false });
+      });
 
       window.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowDown') {
@@ -2275,11 +2559,12 @@
         }
       });
 
-      setRootIdx(0);
+      const initialView = viewFromPath(window.location.pathname);
+      setRootIdx(initialView === 'about' ? 2 : initialView === 'experience' ? 1 : 0);
       setProjectIdx(0);
       setExpIdx(0);
       setEduIdx(0);
-      setView('root');
+      setView(initialView, { push: false });
       positionDetailOverCity();
     </script>
   </body>
